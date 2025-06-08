@@ -1,19 +1,22 @@
 'use server'
 
 import { STOOKET_API } from '@/lib/constants'
-import type { UserType } from '@/types/user'
 import { getSession } from './session'
 
-export async function getUserById(id: string): Promise<UserType | null> {
+export async function getUserById(id: string): Promise<User | null> {
   const session = await getSession()
+
+  if (!session?.accessToken) {
+    return null
+  }
+
   const response = await fetch(`${STOOKET_API}/users/${id}`, {
     method: 'GET',
     headers: {
-      Authorization: `Bearer ${session?.accessToken}`,
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session.accessToken}`,
     },
   })
-
-  console.log(response.json())
 
   if (response.ok) {
     return await response.json()

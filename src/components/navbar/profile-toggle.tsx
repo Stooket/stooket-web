@@ -14,26 +14,21 @@ import {
 } from '@/components/ui/popover'
 import Link from 'next/link'
 import { Logout } from '@/components/forms/auth/logout'
-import { getSession } from '@/services/session'
-import { getUserById } from '@/services/user'
-import { STOOKET_API } from '@/lib/constants'
 
-export async function ProfileToggle() {
-  const session = await getSession()
-  const user = await fetch(`${STOOKET_API}/users/${session?.user.id}`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${session?.accessToken}`,
-    },
-  }).then((res) => res.json())
-  console.log(user)
+interface ProfileToggleProps {
+  email: string
+  name: string
+  username: string
+  image: string
+}
 
+export async function ProfileToggle(props: ProfileToggleProps) {
   return (
     <Popover>
       <PopoverTrigger>
         <Avatar className="size-8 rounded-sm">
           <AvatarImage
-            src={user?.profile.image}
+            src={props.image}
             alt="Profile"
             className="object-cover"
           />
@@ -48,7 +43,7 @@ export async function ProfileToggle() {
           <div className="flex items-center gap-4 rounded-md p-2">
             <Avatar className="size-10 rounded-sm">
               <AvatarImage
-                src={user?.profile.image!}
+                src={props.image}
                 alt="Profile"
                 className="object-cover"
               />
@@ -58,9 +53,9 @@ export async function ProfileToggle() {
             </Avatar>
             <div className="flex flex-col gap-1">
               <div className="truncate leading-none font-medium">
-                {user?.profile.name}
+                {props.name}
               </div>
-              <p className="text-sm">@{user?.username}</p>
+              <p className="text-sm">@{props.username}</p>
             </div>
           </div>
 
@@ -68,7 +63,7 @@ export async function ProfileToggle() {
 
           <div className="flex flex-col">
             <Link
-              href={`/${user?.username}`}
+              href={`/${props.username}`}
               className="hover:bg-primary-foreground flex cursor-pointer items-center justify-start gap-2 rounded-md p-2"
             >
               <User2 />

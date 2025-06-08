@@ -1,7 +1,7 @@
 import * as z from 'zod'
 
 //sell form validation
-export const SellSchema = z.object({
+export const NewProductSchema = z.object({
   title: z
     .string()
     .trim()
@@ -16,13 +16,13 @@ export const SellSchema = z.object({
   category: z.string().min(1, {
     message: 'Please select appropriate category',
   }),
-  productImages: z
-    .array(
-      z.object({
-        url: z.string().min(1, { message: 'Image URL is required' }),
-      }),
-    )
-    .min(3, { message: 'At least 3 images required' }),
+  // productImages: z
+  //   .array(
+  //     z.object({
+  //       url: z.string().min(1, { message: 'Image URL is required' }),
+  //     }),
+  //   )
+  //   .min(3, { message: 'At least 3 images required' }),
   thumbnail: z
     .string()
     .min(1, {

@@ -5,22 +5,20 @@ import { Button } from '../ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import SearchBar from './search-bar'
 import { PopoverClose } from '@radix-ui/react-popover'
-import { getSession } from '@/services/session'
-import { STOOKET_API } from '@/lib/constants'
 import { ProfileToggle } from './profile-toggle'
+import { ThemeToggle } from './theme-toggle'
 
-interface AuthUser {
-  username: string
-  email: string
+interface NavbarProps {
+  user: User
 }
-export default async function Navbar(authUser?: AuthUser) {
-  console.log(authUser)
+
+export default async function Navbar(props: NavbarProps) {
   return (
     <nav className="bg-card fixed top-0 z-50 w-full border border-b">
       <MaxWidthWrapper>
         <div className="flex items-center justify-between py-3">
           <div>
-            <h1 className="text-primary text-2xl font-bold">
+            <h1 className="text-2xl font-bold">
               <Link href="/">Stooket</Link>
             </h1>
           </div>
@@ -47,12 +45,17 @@ export default async function Navbar(authUser?: AuthUser) {
                 </div>
               </PopoverContent>
             </Popover>
-            {/* <ModeToggle /> */}
-            {authUser?.email ? (
+            <ThemeToggle />
+            {props.user ? (
               <>
                 {/* <NotificationToggle /> */}
-                <ProfileToggle />
-                <Link href="/sell" className="hidden md:inline">
+                <ProfileToggle
+                  email={props.user.email}
+                  name={props.user.profile.name}
+                  image={props.user.profile.image}
+                  username={props.user.username}
+                />
+                <Link href="/product/sell" className="hidden md:inline">
                   <Button
                     className="ml-2 font-medium"
                     variant="default"

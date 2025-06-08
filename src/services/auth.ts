@@ -52,8 +52,7 @@ export async function login(values: z.infer<typeof LoginSchema>) {
 
   if (response.ok) {
     const result = await response.json()
-    console.log('Login response:', result)
-    const session = await createSession({
+    await createSession({
       user: {
         id: result.id,
         email: result.email,
@@ -61,7 +60,6 @@ export async function login(values: z.infer<typeof LoginSchema>) {
       accessToken: result.accessToken,
       refreshToken: result.refreshToken,
     })
-    console.log('Session created with:', session)
     return {
       success: 'Login successful!',
     }
