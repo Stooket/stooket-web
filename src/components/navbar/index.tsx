@@ -5,22 +5,16 @@ import { Button } from '../ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import SearchBar from './search-bar'
 import { PopoverClose } from '@radix-ui/react-popover'
-import { getSession } from '@/lib/session'
+import { getSession } from '@/services/session'
 import { STOOKET_API } from '@/lib/constants'
+import { ProfileToggle } from './profile-toggle'
 
 interface AuthUser {
   username: string
   email: string
 }
 export default async function Navbar(authUser?: AuthUser) {
-  const session = await getSession()
-
-  const user = await fetch(`${STOOKET_API}/users/${session?.user.id}`, {
-    headers: {
-      Authorization: `Bearer ${session?.accessToken}`,
-    },
-  }).then((res) => res.json())
-
+  console.log(authUser)
   return (
     <nav className="bg-card fixed top-0 z-50 w-full border border-b">
       <MaxWidthWrapper>
@@ -54,10 +48,10 @@ export default async function Navbar(authUser?: AuthUser) {
               </PopoverContent>
             </Popover>
             {/* <ModeToggle /> */}
-            {user ? (
+            {authUser?.email ? (
               <>
-                {/* <NotificationToggle />
-                <ProfileToggle /> */}
+                {/* <NotificationToggle /> */}
+                <ProfileToggle />
                 <Link href="/sell" className="hidden md:inline">
                   <Button
                     className="ml-2 font-medium"

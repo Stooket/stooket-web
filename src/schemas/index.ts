@@ -1,12 +1,5 @@
+import { phoneValidation } from '@/lib/regex'
 import * as z from 'zod'
-
-const phoneValidation = new RegExp(
-  /^(\+?6?01)[02-46-9]-*[0-9]{7}$|^(\+?6?01)[1]-*[0-9]{8}$/,
-) //Malaysia phone number regex
-
-const usernameValidation = new RegExp(
-  /^(?=.{1,20}$)(?![_.])(?!.*[_.]{2})[a-zA-Z0-9._]+(?<![_.])$/,
-)
 
 //register seller form validation
 export const RegisterSellerSchema = z.object({
@@ -29,24 +22,6 @@ export const ProfileSettingsSchema = z.object({
     .min(1, {
       message: 'Plese choose appropriate nstitute',
     })
-    .optional(),
-})
-
-//account settings form schema
-export const AccountSettingsSchema = z.object({
-  username: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(usernameValidation, { message: 'Invalid username' })
-    .min(5, { message: 'Minimum 5 characters required' })
-    .max(15, { message: 'Username is too long' })
-    .refine((s) => !s.includes(' '), "Can't have spaces in username")
-    .optional(),
-  phoneNumber: z
-    .string()
-    .trim()
-    .regex(phoneValidation, { message: 'Invalid phone number' })
     .optional(),
 })
 

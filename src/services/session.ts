@@ -4,7 +4,7 @@ import { jwtVerify, SignJWT } from 'jose'
 
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { JWT_SECRET } from './constants'
+import { JWT_SECRET } from '../lib/constants'
 
 export type Session = {
   user: {

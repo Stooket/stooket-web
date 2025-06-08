@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { AccountSettingsSchema, ProfileSettingsSchema } from '@/schemas'
+import { ProfileSettingsSchema } from '@/schemas'
 import { Input } from '@/components/ui/input'
 import {
   Form,
@@ -21,11 +21,13 @@ import { FormError } from '@/components/forms/form-error'
 import { FormSuccess } from '@/components/forms/form-success'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
-import { updateAccount } from '@/lib/setting'
-import { getSession } from '@/lib/session'
+import { changeUsername } from '@/services/setting'
+import { getSession } from '@/services/session'
+import { ChangeUsernameSchema } from '@/schemas/setting.schema'
+import { UserType } from '@/types/user'
 
 interface AccountSettingsProps {
-  user: User
+  user: UserType
   className?: string
 }
 
@@ -39,16 +41,16 @@ export default async function ChangeUsernameForm({
   const router = useRouter()
   const session = await getSession()
 
-  const form = useForm<z.infer<typeof AccountSettingsSchema>>({
-    resolver: zodResolver(AccountSettingsSchema),
+  const form = useForm<z.infer<typeof ChangeUsernameSchema>>({
+    resolver: zodResolver(ChangeUsernameSchema),
     defaultValues: {
       username: user?.username!,
     },
   })
 
-  const onSubmit = (values: z.infer<typeof AccountSettingsSchema>) => {
+  const onSubmit = (values: z.infer<typeof ChangeUsernameSchema>) => {
     startTransition(() => {
-      updateAccount(values)
+      changeUsername(values)
         .then((data) => {
           if (data?.error) {
             setSuccess('')
@@ -58,7 +60,6 @@ export default async function ChangeUsernameForm({
             setError('')
             form.reset()
             setSuccess(data.success)
-            update({ username: values.username })
             location.reload()
           }
         })
@@ -95,11 +96,7 @@ export default async function ChangeUsernameForm({
                 </Button>
               ) : (
                 <Button
-                  disabled={
-                    isPending ||
-                    (!form.formState.dirtyFields.phoneNumber &&
-                      !form.formState.dirtyFields.username)
-                  }
+                  disabled={isPending || !form.formState.dirtyFields.username}
                   type="submit"
                 >
                   Edit Account

@@ -1,7 +1,7 @@
 import MaxWidthWrapper from '@/components/max-width-wrapper'
 import Navbar from '@/components/navbar'
 import { ProductCard } from '@/components/product/product-card'
-import { getSession } from '@/lib/session'
+import { getSession } from '@/services/session'
 
 export default async function Home() {
   const session = await getSession()

@@ -1,8 +1,5 @@
+import { usernameValidation } from '@/lib/regex'
 import * as z from 'zod'
-
-const usernameValidation = new RegExp(
-  /^(?=.{1,20}$)(?![_.])(?!.*[_.]{2})[a-zA-Z0-9._]+(?<![_.])$/,
-)
 
 //login user form validation
 export const LoginSchema = z.object({

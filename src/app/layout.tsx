@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   InfoIcon,
 } from 'lucide-react'
+import { getSession } from '@/services/session'
+import { STOOKET_API } from '@/lib/constants'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -26,18 +28,26 @@ export const metadata: Metadata = {
     "'Stooket is the best and only student marketplace in Malaysia! It helps student to sell and buy either new or used stuff in their institute.'",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const session = await getSession()
+  const user = await fetch(`${STOOKET_API}/users/${session?.user.id}`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${session?.accessToken}`,
+    },
+  }).then((res) => res.json())
+
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <main className="relative flex min-h-screen flex-col">
-          <Navbar email="test" username="test" />
+          <Navbar email={user?.email!} username={user?.username!} />
           <div className="flex-1 flex-grow">{children}</div>
         </main>
         <Toaster

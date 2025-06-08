@@ -1,7 +1,7 @@
 'use server'
 
 import { LoginSchema, RegisterSchema } from '@/schemas/auth.schema'
-import { STOOKET_API } from './constants'
+import { STOOKET_API } from '@/lib/constants'
 import * as z from 'zod'
 import { randomUUID } from 'crypto'
 import { createSession } from './session'

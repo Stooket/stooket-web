@@ -19,7 +19,7 @@ import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
 import { FormSuccess } from '@/components/forms/form-success'
-import { register } from '@/lib/auth'
+import { register } from '@/services/auth'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 
