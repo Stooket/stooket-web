@@ -73,3 +73,18 @@ export async function getProducts(
   const data = await response.json()
   return data
 }
+
+export async function getProuctById(id: string) {
+  const response = await fetch(`${STOOKET_API}/products/${id}`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  })
+
+  if (!response.ok) {
+    return null
+  }
+
+  return response.json()
+}
