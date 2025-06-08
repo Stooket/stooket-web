@@ -10,7 +10,8 @@ import {
   InfoIcon,
 } from 'lucide-react'
 import { getSession } from '@/services/session'
-import { STOOKET_API } from '@/lib/constants'
+import { getUserById } from '@/services/user'
+import { ThemeProvider } from '@/components/theme-provider'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -34,34 +35,36 @@ export default async function RootLayout({
   children: React.ReactNode
 }>) {
   const session = await getSession()
-  const user = await fetch(`${STOOKET_API}/users/${session?.user.id}`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${session?.accessToken}`,
-    },
-  }).then((res) => res.json())
+  const user = await getUserById(session?.user.id!)
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <main className="relative flex min-h-screen flex-col">
-          <Navbar email={user?.email!} username={user?.username!} />
-          <div className="flex-1 flex-grow">{children}</div>
-        </main>
-        <Toaster
-          richColors
-          position="top-center"
-          visibleToasts={1}
-          closeButton={true}
-          icons={{
-            success: <CheckCircle2 />,
-            info: <InfoIcon />,
-            warning: <AlertOctagonIcon />,
-            error: <AlertTriangleIcon />,
-          }}
-        />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <main className="relative flex min-h-screen flex-col">
+            <Navbar user={user!} />
+            <div className="mt-20 flex-1 flex-grow">{children}</div>
+          </main>
+          <Toaster
+            richColors
+            position="top-center"
+            visibleToasts={1}
+            closeButton={true}
+            icons={{
+              success: <CheckCircle2 />,
+              info: <InfoIcon />,
+              warning: <AlertOctagonIcon />,
+              error: <AlertTriangleIcon />,
+            }}
+          />
+        </ThemeProvider>
       </body>
     </html>
   )
