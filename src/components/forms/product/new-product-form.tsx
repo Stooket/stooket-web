@@ -16,7 +16,6 @@ import {
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
-import { FormSuccess } from '@/components/forms/form-success'
 import { useRouter } from 'next/navigation'
 import { Loader2, X } from 'lucide-react'
 import { Textarea } from '@/components/ui/textarea'
@@ -30,10 +29,10 @@ import {
 import { productCategories } from '@/lib/product-categories'
 import { NewProductSchema } from '@/schemas/product.schema'
 import { createProduct } from '@/services/product'
+import { toast } from 'sonner'
 
 export default function NewProductForm() {
   const [error, setError] = useState<string | undefined>('')
-  const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
   const [isFree, setIsFree] = useState(false)
   const router = useRouter()
@@ -58,7 +57,6 @@ export default function NewProductForm() {
 
   const onSubmit = async (values: z.infer<typeof NewProductSchema>) => {
     setError('')
-    setSuccess('')
 
     startTransition(async () => {
       try {
@@ -70,7 +68,7 @@ export default function NewProductForm() {
         }
 
         if (data?.success) {
-          setSuccess(data.success)
+          toast.success(data.success)
           form.reset()
           router.push(`/product/${data.id}`)
         }
@@ -208,7 +206,6 @@ export default function NewProductForm() {
               />
             </div>
             <FormError message={error} />
-            <FormSuccess message={success} />
             {isPending ? (
               <Button disabled className="w-full">
                 <Loader2 className="h-4 w-4 animate-spin" />

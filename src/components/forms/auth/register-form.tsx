@@ -18,14 +18,13 @@ import {
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
-import { FormSuccess } from '@/components/forms/form-success'
 import { register } from '@/services/auth'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
+import { toast } from 'sonner'
 
 function RegisterForm() {
   const [error, setError] = useState<string | undefined>('')
-  const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
 
@@ -44,13 +43,12 @@ function RegisterForm() {
       register(values)
         .then((data) => {
           if (data.error) {
-            setSuccess('')
             setError(data.error as string)
           }
           if (data.success) {
             setError('')
             form.reset()
-            setSuccess(data.success)
+            toast.success(data.success)
             setTimeout(() => {
               router.push('/auth/login')
             }, 1000)
@@ -146,7 +144,6 @@ function RegisterForm() {
               />
             </div>
             <FormError message={error} />
-            <FormSuccess message={success} />
             {isPending ? (
               <Button disabled className="w-full">
                 <Loader2 className="h-4 w-4 animate-spin" />

@@ -18,14 +18,13 @@ import {
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
-import { FormSuccess } from '@/components/forms/form-success'
 import { login } from '@/services/auth'
 import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
+import { toast } from 'sonner'
 
 function LoginForm() {
   const [error, setError] = useState<string | undefined>('')
-  const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
 
@@ -42,14 +41,13 @@ function LoginForm() {
       login(values)
         .then((data) => {
           if (data?.error) {
-            setSuccess('')
             setError(data.error as string)
           }
 
           if (data?.success) {
             setError('')
             form.reset()
-            setSuccess(data.success)
+            toast.success(data.success)
             router.push('/')
             router.refresh()
           }
@@ -113,7 +111,6 @@ function LoginForm() {
               />
             </div>
             <FormError message={error} />
-            <FormSuccess message={success} />
             {isPending ? (
               <Button disabled className="w-full">
                 <Loader2 className="h-4 w-4 animate-spin" />

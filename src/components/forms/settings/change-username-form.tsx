@@ -18,16 +18,15 @@ import {
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
-import { FormSuccess } from '@/components/forms/form-success'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { changeUsername } from '@/services/setting'
 import { getSession } from '@/services/session'
 import { ChangeUsernameSchema } from '@/schemas/setting.schema'
-import { UserType } from '@/types/user'
+import { toast } from 'sonner'
 
 interface AccountSettingsProps {
-  user: UserType
+  user: User
   className?: string
 }
 
@@ -36,7 +35,6 @@ export default async function ChangeUsernameForm({
   className,
 }: AccountSettingsProps) {
   const [error, setError] = useState<string | undefined>('')
-  const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
   const session = await getSession()
@@ -53,13 +51,12 @@ export default async function ChangeUsernameForm({
       changeUsername(values)
         .then((data) => {
           if (data?.error) {
-            setSuccess('')
             setError(data.error)
           }
           if (data?.success) {
             setError('')
             form.reset()
-            setSuccess(data.success)
+            toast.success(data.success)
             location.reload()
           }
         })
@@ -88,7 +85,6 @@ export default async function ChangeUsernameForm({
               />
             </div>
             <FormError message={error} />
-            <FormSuccess message={success} />
             <div className="flex w-full justify-end">
               {isPending ? (
                 <Button disabled>
