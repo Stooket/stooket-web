@@ -2,7 +2,7 @@
 
 import * as z from 'zod'
 import { useState, useTransition } from 'react'
-import { useFieldArray, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Input } from '@/components/ui/input'
 import {
@@ -35,6 +35,7 @@ export default function NewProductForm() {
   const [error, setError] = useState<string | undefined>('')
   const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
+  const [isFree, setIsFree] = useState(false)
   const router = useRouter()
 
   const form = useForm<z.infer<typeof NewProductSchema>>({
@@ -48,6 +49,12 @@ export default function NewProductForm() {
     },
     mode: 'onChange',
   })
+
+  const handleCategoryChange = (category: string) => {
+    if (category === 'Free Items') return setIsFree(true)
+
+    return setIsFree(false)
+  }
 
   const onSubmit = async (values: z.infer<typeof NewProductSchema>) => {
     setError('')
@@ -116,7 +123,10 @@ export default function NewProductForm() {
                     <FormLabel>Category</FormLabel>
                     <FormControl>
                       <Select
-                        onValueChange={field.onChange}
+                        onValueChange={(value) => {
+                          field.onChange(value) // Update the form field
+                          handleCategoryChange(value) // Call your custom handler
+                        }}
                         defaultValue={field.value}
                       >
                         <SelectTrigger className="w-full">
@@ -138,28 +148,30 @@ export default function NewProductForm() {
                   </FormItem>
                 )}
               />
-              <FormField
-                control={form.control}
-                name="price"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Price</FormLabel>
-                    <div className="flex items-center">
-                      <p className="bg-secondary rounded-l-md p-2">RM</p>
-                      <FormControl>
-                        <Input
-                          className="rounded-l-none"
-                          {...field}
-                          disabled={isPending}
-                          placeholder="0.00"
-                          type="number"
-                        />
-                      </FormControl>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {!isFree && (
+                <FormField
+                  control={form.control}
+                  name="price"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Price</FormLabel>
+                      <div className="flex items-center">
+                        <p className="bg-secondary rounded-l-md p-2">RM</p>
+                        <FormControl>
+                          <Input
+                            className="rounded-l-none"
+                            {...field}
+                            disabled={isPending}
+                            placeholder="0.00"
+                            type="number"
+                          />
+                        </FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
               <FormField
                 control={form.control}
                 name="description"

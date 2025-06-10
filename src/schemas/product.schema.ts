@@ -11,7 +11,7 @@ export const NewProductSchema = z.object({
     .max(100, { message: 'Exceeds 100 maximum characters' }),
   price: z.coerce
     .number()
-    .gte(0, 'Please enter price')
+    .gte(-1, 'Please enter price')
     .lte(10000, 'Price need to be less than RM10,000'),
   category: z.string().min(1, {
     message: 'Please select appropriate category',
