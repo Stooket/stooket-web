@@ -49,24 +49,13 @@ export default function NewProductForm() {
     mode: 'onChange',
   })
 
-  // Add form state logging
-  console.log('Form state:', {
-    isDirty: form.formState.isDirty,
-    isSubmitting: form.formState.isSubmitting,
-    errors: form.formState.errors,
-    values: form.getValues(),
-  })
-
   const onSubmit = async (values: z.infer<typeof NewProductSchema>) => {
-    console.log('Form submitted with values:', values)
     setError('')
     setSuccess('')
 
     startTransition(async () => {
       try {
-        console.log('Starting product creation...')
         const data = await createProduct(values)
-        console.log('Product creation response:', data)
 
         if (data?.error) {
           setError(data.error)
@@ -95,7 +84,6 @@ export default function NewProductForm() {
           <form
             className="space-y-6"
             onSubmit={(e) => {
-              console.log('Form submit event triggered')
               form.handleSubmit(onSubmit)(e)
             }}
           >
@@ -112,7 +100,6 @@ export default function NewProductForm() {
                         disabled={isPending}
                         placeholder="Name your product"
                         onChange={(e) => {
-                          console.log('Title changed:', e.target.value)
                           field.onChange(e)
                         }}
                       />
@@ -215,12 +202,7 @@ export default function NewProductForm() {
                 <Loader2 className="h-4 w-4 animate-spin" />
               </Button>
             ) : (
-              <Button
-                disabled={isPending}
-                type="submit"
-                className="w-full"
-                onClick={() => console.log('Submit button clicked')}
-              >
+              <Button disabled={isPending} type="submit" className="w-full">
                 Submit
               </Button>
             )}

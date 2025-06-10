@@ -7,12 +7,16 @@ import SearchBar from './search-bar'
 import { PopoverClose } from '@radix-ui/react-popover'
 import { ProfileToggle } from './profile-toggle'
 import { ThemeToggle } from './theme-toggle'
+import { getUserById } from '@/services/user'
+import type { Session } from '@/services/session'
 
 interface NavbarProps {
-  user: User
+  session: Session | null
 }
 
-export default async function Navbar(props: NavbarProps) {
+export default async function Navbar({ session }: NavbarProps) {
+  const user = session?.user?.id ? await getUserById(session.user.id) : null
+
   return (
     <nav className="bg-card fixed top-0 z-50 w-full border border-b">
       <MaxWidthWrapper>
@@ -46,14 +50,14 @@ export default async function Navbar(props: NavbarProps) {
               </PopoverContent>
             </Popover>
             <ThemeToggle />
-            {props.user ? (
+            {user ? (
               <>
                 {/* <NotificationToggle /> */}
                 <ProfileToggle
-                  email={props.user.email}
-                  name={props.user.profile.name}
-                  image={props.user.profile.image}
-                  username={props.user.username}
+                  email={user.email}
+                  name={user.profile.name}
+                  image={user.profile.image}
+                  username={user.username}
                 />
                 <Link href="/product/sell" className="hidden md:inline">
                   <Button

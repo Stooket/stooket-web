@@ -50,8 +50,6 @@ export async function getProducts(
   const url = new URL(`${STOOKET_API}/products`)
   url.search = queryParams.toString()
 
-  console.log('Fetching products from:', url.toString())
-
   const response = await fetch(url, {
     method: 'GET',
     headers: {

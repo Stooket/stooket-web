@@ -1,14 +1,14 @@
 'use server'
 
 import { LoginSchema, RegisterSchema } from '@/schemas/auth.schema'
-import { STOOKET_API } from '@/lib/constants'
+import { STOOKET_API, STOOKET_WEB_URL } from '@/lib/constants'
 import * as z from 'zod'
-import { randomUUID } from 'crypto'
+// import { randomUUID } from 'crypto'
 import { createSession } from './session'
 
 export async function register(values: z.infer<typeof RegisterSchema>) {
   const validatedFields = RegisterSchema.safeParse(values)
-  const username = randomUUID()
+  const username = Math.random().toString()
 
   if (!validatedFields.success) {
     return {
@@ -24,11 +24,13 @@ export async function register(values: z.infer<typeof RegisterSchema>) {
     body: JSON.stringify({ ...validatedFields.data, username }),
   })
 
+  const data = await response.json()
+
   if (response.ok) {
     return { success: 'User created!' }
   } else {
     return {
-      error: 'The user is already existed!',
+      error: data.message,
     }
   }
 }
@@ -49,7 +51,6 @@ export async function login(values: z.infer<typeof LoginSchema>) {
     },
     body: JSON.stringify(validatedFields.data),
   })
-
   if (response.ok) {
     const result = await response.json()
     await createSession({
@@ -67,5 +68,37 @@ export async function login(values: z.infer<typeof LoginSchema>) {
     return {
       error: 'Invalid credentials',
     }
+  }
+}
+
+export const refreshToken = async (oldRefreshToken: string) => {
+  try {
+    const response = await fetch(`${STOOKET_API}/auth/refresh`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${oldRefreshToken}`,
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error('Failed to refresh token' + response.statusText)
+    }
+
+    const { accessToken, refreshToken } = await response.json()
+    // update session with new tokens
+    const updateRes = await fetch(`${STOOKET_WEB_URL}/api/auth/update`, {
+      method: 'POST',
+      body: JSON.stringify({
+        accessToken,
+        refreshToken,
+      }),
+    })
+    if (!updateRes.ok) throw new Error('Failed to update the tokens')
+
+    return accessToken
+  } catch (err) {
+    console.error('Refresh Token failed:', err)
+    return null
   }
 }

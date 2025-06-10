@@ -10,8 +10,8 @@ import {
   InfoIcon,
 } from 'lucide-react'
 import { getSession } from '@/services/session'
-import { getUserById } from '@/services/user'
 import { ThemeProvider } from '@/components/theme-provider'
+import { Footer } from '@/components/footer'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -35,7 +35,6 @@ export default async function RootLayout({
   children: React.ReactNode
 }>) {
   const session = await getSession()
-  const user = await getUserById(session?.user.id!)
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -49,12 +48,13 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <main className="relative flex min-h-screen flex-col">
-            <Navbar user={user!} />
+            <Navbar session={session} />
             <div className="mt-20 flex-1 flex-grow">{children}</div>
+            <Footer />
           </main>
           <Toaster
             richColors
-            position="top-center"
+            position="bottom-left"
             visibleToasts={1}
             closeButton={true}
             icons={{

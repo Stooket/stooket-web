@@ -1,26 +1,17 @@
 'use server'
 
 import { STOOKET_API } from '@/lib/constants'
-import { getSession } from './session'
+import axios from 'axios'
 
-export async function getUserById(id: string): Promise<User | null> {
-  const session = await getSession()
+export async function getUserById(id: string): Promise<User> {
+  const response = await axios
+    .get(`${STOOKET_API}/users/${id}`)
+    .then((response): User => {
+      return response.data
+    })
+    .catch((error) => {
+      throw new Error('Unnable to get user:', error)
+    })
 
-  if (!session?.accessToken) {
-    return null
-  }
-
-  const response = await fetch(`${STOOKET_API}/users/${id}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${session.accessToken}`,
-    },
-  })
-
-  if (response.ok) {
-    return await response.json()
-  } else {
-    return null
-  }
+  return response
 }

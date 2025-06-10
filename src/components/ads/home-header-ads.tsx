@@ -12,23 +12,22 @@ import Image from 'next/image'
 import Autoplay from 'embla-carousel-autoplay'
 import * as React from 'react'
 
-export function HomeHeaderAds({ className }: { className?: string }) {
+//TODO: create proper ads store in database
+
+export function HomeHeaderAds({
+  className,
+  ads,
+}: {
+  className?: string
+  ads: {
+    id: number
+    title: string
+    image: string
+  }[]
+}) {
   const plugin = React.useRef(
     Autoplay({ delay: 4000, stopOnInteraction: false }),
   )
-
-  const data = [
-    {
-      id: 1,
-      img: '/image/stooketxumpsa.png',
-      alt: 'stooket x umpsa',
-    },
-    {
-      id: 2,
-      img: '/image/Stooket.png',
-      alt: 'stooket',
-    },
-  ]
 
   return (
     <Carousel
@@ -40,12 +39,12 @@ export function HomeHeaderAds({ className }: { className?: string }) {
       plugins={[plugin.current]}
     >
       <CarouselContent>
-        {data.map((dt) => (
+        {ads.map((dt) => (
           <CarouselItem key={dt.id} className="lg:basis-1/2">
             <AspectRatio ratio={5 / 2}>
               <Image
-                src={dt.img}
-                alt={dt.alt}
+                src={dt.image}
+                alt={dt.title}
                 fill
                 className="rounded-md object-cover"
               />
