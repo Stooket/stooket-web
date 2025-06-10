@@ -7,7 +7,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: Poppins, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -41,7 +43,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --radius: 0.5rem;
   --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
   --tracking-tight: calc(var(--tracking-normal) - 0.025em);
@@ -70,11 +72,11 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(1.0000 0 0);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.2138 0.0019 286.2347);
-  --card: oklch(1.0000 0 0);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.2138 0.0019 286.2347);
-  --popover: oklch(1.0000 0 0);
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2138 0.0019 286.2347);
   --primary: oklch(0.2434 0.0375 261.6944);
   --primary-foreground: oklch(0.9851 0 0);
@@ -87,10 +89,10 @@
   --destructive: oklch(0.4566 0.1854 25.5691);
   --border: oklch(0.9219 0 0);
   --input: oklch(0.9219 0 0);
-  --ring: oklch(0.7090 0 0);
+  --ring: oklch(0.709 0 0);
   --chart-1: oklch(0.6817 0.1713 254.1222);
   --chart-2: oklch(0.5343 0.2377 261.4507);
-  --chart-3: oklch(0.4693 0.2389 263.0990);
+  --chart-3: oklch(0.4693 0.2389 263.099);
   --chart-4: oklch(0.4191 0.2228 263.4752);
   --chart-5: oklch(0.3567 0.1858 264.5985);
   --sidebar: oklch(0.9851 0 0);
@@ -100,11 +102,13 @@
   --sidebar-accent: oklch(0.9702 0 0);
   --sidebar-accent-foreground: oklch(0.2138 0.0019 286.2347);
   --sidebar-border: oklch(0.9219 0 0);
-  --sidebar-ring: oklch(0.7090 0 0);
-  --destructive-foreground: oklch(1.0000 0 0);
+  --sidebar-ring: oklch(0.709 0 0);
+  --destructive-foreground: oklch(1 0 0);
   --font-sans: Poppins, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
   --shadow-color: oklch(0 0 0);
   --shadow-opacity: 0.15;
   --shadow-blur: 13px;
@@ -113,39 +117,44 @@
   --shadow-offset-y: 8px;
   --letter-spacing: 0em;
   --spacing: 0.25rem;
-  --shadow-2xs: 0px 8px 13px 0px hsl(0 0% 0% / 0.07);
-  --shadow-xs: 0px 8px 13px 0px hsl(0 0% 0% / 0.07);
-  --shadow-sm: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
-  --shadow: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
-  --shadow-md: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
-  --shadow-lg: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.15);
-  --shadow-xl: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.15);
+  --shadow-2xs: 0px 8px 10px 0px hsl(0 0% 0% / 0.07);
+  --shadow-xs: 0px 0px 4px 0px hsl(0 0% 0% / 0.07);
+  --shadow-sm:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow-md:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
+  --shadow-lg:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.15);
+  --shadow-xl:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.15);
   --shadow-2xl: 0px 8px 13px 0px hsl(0 0% 0% / 0.38);
   --tracking-normal: 0em;
 }
 
 .dark {
-  --background: oklch(0.1363 0.0364 259.2010);
+  --background: oklch(0.1363 0.0364 259.201);
   --foreground: oklch(0.9842 0.0034 247.8575);
-  --card: oklch(0.1363 0.0364 259.2010);
+  --card: oklch(0.1363 0.0364 259.201);
   --card-foreground: oklch(0.9842 0.0034 247.8575);
-  --popover: oklch(0.1363 0.0364 259.2010);
+  --popover: oklch(0.1363 0.0364 259.201);
   --popover-foreground: oklch(0.9842 0.0034 247.8575);
   --primary: oklch(0.9391 0.0128 244.2584);
   --primary-foreground: oklch(0.2077 0.0398 265.7549);
   --secondary: oklch(0.2872 0.0327 259.6451);
   --secondary-foreground: oklch(0.9842 0.0034 247.8575);
-  --muted: oklch(0.2795 0.0368 260.0310);
+  --muted: oklch(0.2795 0.0368 260.031);
   --muted-foreground: oklch(0.7107 0.0351 256.7878);
-  --accent: oklch(0.2795 0.0368 260.0310);
+  --accent: oklch(0.2795 0.0368 260.031);
   --accent-foreground: oklch(0.9842 0.0034 247.8575);
-  --destructive: oklch(0.3958 0.1331 25.7230);
-  --border: oklch(0.2795 0.0368 260.0310);
-  --input: oklch(0.2795 0.0368 260.0310);
-  --ring: oklch(0.8690 0.0198 252.8943);
+  --destructive: oklch(0.3958 0.1331 25.723);
+  --border: oklch(0.2795 0.0368 260.031);
+  --input: oklch(0.2795 0.0368 260.031);
+  --ring: oklch(0.869 0.0198 252.8943);
   --chart-1: oklch(0.6817 0.1713 254.1222);
   --chart-2: oklch(0.5343 0.2377 261.4507);
-  --chart-3: oklch(0.4693 0.2389 263.0990);
+  --chart-3: oklch(0.4693 0.2389 263.099);
   --chart-4: oklch(0.4191 0.2228 263.4752);
   --chart-5: oklch(0.3567 0.1858 264.5985);
   --sidebar: oklch(0.2138 0.0019 286.2347);
@@ -159,8 +168,10 @@
   --destructive-foreground: oklch(0.9842 0.0034 247.8575);
   --radius: 0.5rem;
   --font-sans: Poppins, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
   --shadow-color: oklch(0 0 0);
   --shadow-opacity: 0.15;
   --shadow-blur: 13px;
@@ -171,11 +182,16 @@
   --spacing: 0.25rem;
   --shadow-2xs: 0px 8px 13px 0px hsl(0 0% 0% / 0.07);
   --shadow-xs: 0px 8px 13px 0px hsl(0 0% 0% / 0.07);
-  --shadow-sm: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
-  --shadow: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
-  --shadow-md: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
-  --shadow-lg: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.15);
-  --shadow-xl: 0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.15);
+  --shadow-sm:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow-md:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
+  --shadow-lg:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.15);
+  --shadow-xl:
+    0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.15);
   --shadow-2xl: 0px 8px 13px 0px hsl(0 0% 0% / 0.38);
 }
 
