@@ -117,8 +117,8 @@
   --shadow-offset-y: 8px;
   --letter-spacing: 0em;
   --spacing: 0.25rem;
-  --shadow-2xs: 0px 8px 10px 0px hsl(0 0% 0% / 0.07);
-  --shadow-xs: 0px 0px 4px 0px hsl(0 0% 0% / 0.07);
+  --shadow-2xs: 0px 0px 2px 0px hsl(0 0% 0% / 0.07);
+  --shadow-xs: 0px 0px 6px 0px hsl(0 0% 0% / 0.07);
   --shadow-sm:
     0px 8px 13px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
   --shadow:
@@ -140,7 +140,7 @@
   --card-foreground: oklch(0.9842 0.0034 247.8575);
   --popover: oklch(0.1363 0.0364 259.201);
   --popover-foreground: oklch(0.9842 0.0034 247.8575);
-  --primary: oklch(0.9391 0.0128 244.2584);
+  --primary: oklch(0.9842 0.0034 247.8575);
   --primary-foreground: oklch(0.2077 0.0398 265.7549);
   --secondary: oklch(0.2872 0.0327 259.6451);
   --secondary-foreground: oklch(0.9842 0.0034 247.8575);
