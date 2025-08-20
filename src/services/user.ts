@@ -15,3 +15,16 @@ export async function getUserById(id: string): Promise<User> {
 
   return response
 }
+
+export async function getUserByUsername(username: string): Promise<User> {
+  const response = await axios
+    .get(`${STOOKET_API}/users/username/${username}`)
+    .then((response): User => {
+      return response.data
+    })
+    .catch((error) => {
+      throw new Error('Unnable to get user:', error)
+    })
+
+  return response
+}

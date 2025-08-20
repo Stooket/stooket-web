@@ -1,4 +1,5 @@
 type User = {
+  id: string
   username: string
   email: string
   created_at: Date
@@ -9,7 +10,7 @@ type User = {
     image: string
     phone_number: string
     is_student: boolean
-    institute_id: number
+    institute: Institute
     created_at: Date
     updated_at: Date
   }

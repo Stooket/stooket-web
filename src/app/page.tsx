@@ -11,7 +11,7 @@ export default async function Home() {
   const ads = homeHeadersAds
 
   return (
-    <MaxWidthWrapper className="mb-8 space-y-10">
+    <MaxWidthWrapper className="mt-20 mb-8 space-y-10">
       <section>
         <HomeHeaderAds ads={ads} />
       </section>

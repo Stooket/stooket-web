@@ -8,7 +8,6 @@ import { createSession } from './session'
 
 export async function register(values: z.infer<typeof RegisterSchema>) {
   const validatedFields = RegisterSchema.safeParse(values)
-  const username = Math.random().toString()
 
   if (!validatedFields.success) {
     return {
@@ -21,7 +20,7 @@ export async function register(values: z.infer<typeof RegisterSchema>) {
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ ...validatedFields.data, username }),
+    body: JSON.stringify({ ...validatedFields.data }),
   })
 
   const data = await response.json()

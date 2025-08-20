@@ -5,6 +5,7 @@ type Product = {
   price: number
   thumbnail: string
   status?: 'listed' | 'unlisted' | 'sold'
+  category: string
   created_at: Date
   updated_at: Date
   user: User

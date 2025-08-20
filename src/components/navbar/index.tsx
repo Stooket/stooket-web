@@ -9,20 +9,21 @@ import { ProfileToggle } from './profile-toggle'
 import { ThemeToggle } from './theme-toggle'
 import { getUserById } from '@/services/user'
 import type { Session } from '@/services/session'
+import { Inter } from 'next/font/google'
+import { cn } from '@/lib/utils'
 
 interface NavbarProps {
   session: Session | null
 }
-
+const inter = Inter({ subsets: ['latin'] })
 export default async function Navbar({ session }: NavbarProps) {
   const user = session?.user?.id ? await getUserById(session.user.id) : null
-
   return (
     <nav className="bg-card fixed top-0 z-50 w-full border border-b">
       <MaxWidthWrapper>
         <div className="flex items-center justify-between py-3">
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className={cn(inter.className, 'text-2xl font-extrabold')}>
               <Link href="/">Stooket</Link>
             </h1>
           </div>

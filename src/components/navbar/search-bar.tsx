@@ -13,10 +13,7 @@ interface SearchBarProps {
   inputClassName?: string
 }
 
-export default function SearchBar({
-  className,
-  inputClassName,
-}: SearchBarProps) {
+export default function SearchBar({ className }: SearchBarProps) {
   //   const [search, setSearch] = useState('')
   //   const router = useRouter()
   //   const pathname = usePathname()
@@ -46,10 +43,7 @@ export default function SearchBar({
         type="text"
         placeholder="Search"
         name="search"
-        className={cn(
-          'z-10 w-72 rounded-l-md rounded-r-none bg-white',
-          inputClassName,
-        )}
+        className="z-10 w-72 rounded-l-md rounded-r-none bg-white shadow-none"
         // value={search}
         // onChange={(e) => {
         //   setSearch(e.target.value)
@@ -59,7 +53,7 @@ export default function SearchBar({
       <Button
         size="icon"
         variant="secondary"
-        className="rounded-l-none rounded-r-md border"
+        className="rounded-l-none rounded-r-md border shadow-none"
         type="submit"
         // disabled={search.length === 0}
       >

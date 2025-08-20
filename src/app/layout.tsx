@@ -43,13 +43,13 @@ export default async function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
           <main className="relative flex min-h-screen flex-col">
             <Navbar session={session} />
-            <div className="mt-20 flex-1 flex-grow">{children}</div>
+            <div className="flex-1 flex-grow">{children}</div>
             <Footer />
           </main>
           <Toaster

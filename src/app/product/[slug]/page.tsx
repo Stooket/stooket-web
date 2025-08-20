@@ -1,4 +1,7 @@
+import MaxWidthWrapper from '@/components/max-width-wrapper'
+import { ProductPublicPage } from '@/components/product/product-page'
 import { getProuctById } from '@/services/product'
+import { getSession } from '@/services/session'
 import { notFound } from 'next/navigation'
 
 export default async function page({
@@ -7,9 +10,14 @@ export default async function page({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const product = await getProuctById(slug)
+  const product = await getProuctById(slug).catch(() => {
+    return notFound()
+  })
+  const session = await getSession()
 
-  if (!product) return notFound()
-
-  return <div>{JSON.stringify(product)}</div>
+  return (
+    <MaxWidthWrapper>
+      <ProductPublicPage product={product} session={session} />
+    </MaxWidthWrapper>
+  )
 }

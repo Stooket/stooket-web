@@ -36,7 +36,7 @@ export const CardWrapper = ({
         className,
       )}
     >
-      <CardHeader className={!header ? 'p-0' : ''}>
+      <CardHeader className={!header ? 'hidden' : ''}>
         <Header label={headerLabel} header={header} />
       </CardHeader>
       <CardContent>{children}</CardContent>

@@ -40,7 +40,7 @@ export async function ProfileToggle(props: ProfileToggleProps) {
 
       <PopoverContent className="w-auto max-w-64 min-w-56" align="center">
         <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-4 rounded-md p-2">
+          <div className="flex items-center gap-2 rounded-md p-2">
             <Avatar className="size-10 rounded-sm">
               <AvatarImage
                 src={props.image}
@@ -51,8 +51,8 @@ export async function ProfileToggle(props: ProfileToggleProps) {
                 IMG
               </AvatarFallback>
             </Avatar>
-            <div className="flex flex-col gap-1">
-              <div className="truncate leading-none font-medium">
+            <div className="flex flex-col">
+              <div className="truncate leading-none font-semibold">
                 {props.name}
               </div>
               <p className="text-sm">@{props.username}</p>
