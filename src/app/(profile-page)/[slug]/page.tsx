@@ -1,33 +1,31 @@
 import { notFound } from 'next/navigation'
 import * as React from 'react'
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
 import Profile from '@/components/profile/profile-page'
 import { getSession } from '@/services/session'
 import { getUserByUsername } from '@/services/user'
+import { getProductsByUser } from '@/services/product'
 
 type Props = {
   params: { slug: string }
-  searchParams: { [key: string]: string | string[] | undefined }
 }
 
-export async function generateMetadata(
-  { params, searchParams }: Props,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
-  // read route params
-  const username = params.slug
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
   return {
-    title: `${username}'s profile`,
+    title: `${slug}'s profile`,
   }
 }
 
 export default async function page({ params }: Props) {
-  const username = params.slug
-  const user = await getUserByUsername(username).catch(() => {
+  const { slug } = await params
+  const user = await getUserByUsername(slug).catch(() => {
     return notFound()
   })
+  const products = await getProductsByUser(user.id)
   const session = await getSession()
 
-  return <Profile session={session!} user={user!} />
+  console.log(products)
+
+  return <Profile session={session!} user={user!} products={products!} />
 }

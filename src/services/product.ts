@@ -72,6 +72,40 @@ export async function getProducts(
   return data
 }
 
+export async function getProductsByUser(
+  userId: string,
+  limit?: number,
+  page?: number,
+): Promise<Product[] | null> {
+  const queryParams = new URLSearchParams()
+  if (limit) queryParams.append('limit', limit.toString())
+  if (page) queryParams.append('page', page.toString())
+
+  const url = new URL(`${STOOKET_API}/products/user/${userId}`)
+  url.search = queryParams.toString()
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    cache: 'no-store',
+    next: { revalidate: 0 },
+  })
+
+  if (!response.ok) {
+    console.error('Failed to fetch products:', {
+      status: response.status,
+      statusText: response.statusText,
+      url: url.toString(),
+    })
+    return null
+  }
+
+  const data = await response.json()
+  return data
+}
+
 export async function getProuctById(id: string) {
   const response = await fetch(`${STOOKET_API}/products/${id}`, {
     method: 'GET',

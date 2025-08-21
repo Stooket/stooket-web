@@ -24,9 +24,17 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Stooket',
+  metadataBase: new URL('https://stooket.com'),
+  title: { default: 'Stooket | Student Marketplace', template: '%s - Stooket' },
   description:
-    "'Stooket is the best and only student marketplace in Malaysia! It helps student to sell and buy either new or used stuff in their institute.'",
+    'Stooket is the best and only student marketplace in Malaysia! It helps student to sell and buy either new or used stuff in their institute.',
+  openGraph: {
+    images: 'https://www.stooket.com/opengraph-image.png',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: 'https://www.stooket.com/opengraph-image.png',
+  },
 }
 
 export default async function RootLayout({

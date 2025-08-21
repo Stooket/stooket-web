@@ -8,11 +8,12 @@ import { cn } from '@/lib/utils'
 import { useSearchParams } from 'next/navigation'
 import { Session } from '@/services/session'
 import { ProfileCard } from './profile-card'
+import { ProfileProductList } from './profile-product-list'
 
 interface ProfileProps {
   session: Session
   user: User
-  products?: Product[]
+  products: Product[]
   className?: string
 }
 
@@ -20,12 +21,11 @@ function Profile({ session, user, products, className }: ProfileProps) {
   const searchParams = useSearchParams()
   const tab = searchParams.get('tab')
 
-  // TODO: Add user's product fetch
-  //   if (!session || session.user.id !== user.id) {
-  //     products = products.filter((e) => {
-  //       return !e.status?.includes('unlisted')
-  //     })
-  //   }
+  if (!session || session.user.id !== user.id) {
+    products = products?.filter((e) => {
+      return !e.status?.includes('unlisted')
+    })
+  }
 
   return (
     <MaxWidthWrapper className={cn('mt-16 lg:mt-24', className)}>
@@ -47,7 +47,7 @@ function Profile({ session, user, products, className }: ProfileProps) {
           </ul>
           <Separator className="bg-primary w-full" />
           <div>
-            <h3>Product should be here</h3>
+            <ProfileProductList products={products} />
           </div>
         </div>
       </div>
