@@ -85,7 +85,7 @@ export async function ProductPublicPage({
             </div>
             <div className="space-y-1">
               <p className="text-sm">Available at</p>
-              <p>{product.user.profile.institute.name}</p>
+              <p>{product.user.profile.institute?.name}</p>
             </div>
           </div>
         </section>
