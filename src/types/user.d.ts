@@ -10,7 +10,7 @@ type User = {
     image: string
     phone_number: string
     is_student: boolean
-    institute: Institute
+    institute: Institute | null
     created_at: Date
     updated_at: Date
   }

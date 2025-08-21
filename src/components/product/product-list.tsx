@@ -8,9 +8,14 @@ interface ProductListProps {
 
 export async function ProductList({ limit, page }: ProductListProps) {
   const products = await getProducts(limit, page)
+
+  const filteredProducts = products?.filter((product) => {
+    return product.status == 'listed'
+  })
+
   return (
     <div className="mt-4 grid grid-cols-2 gap-1 lg:grid-cols-4">
-      {products?.map((product) => {
+      {filteredProducts?.map((product) => {
         return (
           <ProductCard
             key={product.id}

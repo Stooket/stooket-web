@@ -11,7 +11,7 @@ import { ProfileCard } from './profile-card'
 import { ProfileProductList } from './profile-product-list'
 
 interface ProfileProps {
-  session: Session
+  session: Session | null
   user: User
   products: Product[]
   className?: string

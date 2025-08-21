@@ -9,7 +9,7 @@ import { Session } from '@/services/session'
 
 interface ProfileCardProps {
   user: User
-  session: Session
+  session: Session | null
   className?: string
 }
 
@@ -44,7 +44,7 @@ export function ProfileCard({ session, user, className }: ProfileCardProps) {
           </div>
         </div>
       </div>
-      {session.user.id.match(user.id!) ? (
+      {session?.user.id.match(user.id!) ? (
         <>
           <div className="space-y-2">
             <Link href="/settings/profile">
@@ -61,7 +61,7 @@ export function ProfileCard({ session, user, className }: ProfileCardProps) {
           <GraduationCap strokeWidth={1} size={16} />
           <p className="text-sm">Institute:</p>
         </div>
-        <div>{user.profile.institute.name}</div>
+        <div>{user.profile.institute?.name}</div>
       </div>
     </div>
   )

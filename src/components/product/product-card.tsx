@@ -44,13 +44,13 @@ export function ProductCard(data: ProductCardProps) {
       <Link href={'/product/' + data.id} scroll={true}>
         <div className="relative py-2">
           {data.status === 'unlisted' ? (
-            <div className="bg-opacity-60 absolute top-1/2 left-1/2 z-30 w-fit -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-black">
+            <div className="absolute top-1/2 left-1/2 z-30 w-fit -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-black/60">
               <p className="p-10 text-center font-semibold text-white">
                 Unlisted
               </p>
             </div>
           ) : data.status === 'sold' ? (
-            <div className="bg-opacity-60 absolute top-1/2 left-1/2 z-30 w-fit -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-black">
+            <div className="absolute top-1/2 left-1/2 z-30 w-fit -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-black/60">
               <p className="p-10 text-center font-semibold text-white">Sold</p>
             </div>
           ) : null}
