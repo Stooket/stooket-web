@@ -18,6 +18,6 @@ export const CreateOrderSchema = z.object({
 
 export const CancelOrderSchema = z.object({
   reason: z.string().min(1, { message: 'Reason is required' }),
-  by: z.string(),
+  cancelled_by: z.string(),
   id: z.string(),
 })

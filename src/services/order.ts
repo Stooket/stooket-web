@@ -54,6 +54,7 @@ export async function createOrder(
 
 export async function completeOrder(productId: string) {
   const session = await getSession()
+  const currentDate = new Date()
 
   const response = await fetch(`${STOOKET_API}/orders/${productId}`, {
     method: 'PATCH',
@@ -63,7 +64,7 @@ export async function completeOrder(productId: string) {
     },
     body: JSON.stringify({
       status: 'completed',
-      completed_at: Date.now,
+      completed_at: currentDate,
     }),
   })
 
@@ -108,7 +109,8 @@ export async function cancelOrder(values: z.infer<typeof CancelOrderSchema>) {
       body: JSON.stringify({
         status: 'cancelled',
         cancellation_info: JSON.stringify({
-          ...validatedFields.data,
+          cancelled_by: validatedFields.data.cancelled_by,
+          reason: validatedFields.data.reason,
           cancelled_at: currentDate,
         }),
       }),

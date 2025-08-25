@@ -71,7 +71,7 @@ function NewOrderForm({ product }: NewOrderFormProps) {
             setError('')
             form.reset()
             toast.success(data.success)
-            router.push('/orders/in-progress')
+            router.push('/order/in-progress')
             router.refresh()
           }
         })

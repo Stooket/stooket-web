@@ -1,4 +1,3 @@
-import { Session } from '@/services/session'
 import { PurchasedProduct } from './ordered-product'
 
 interface OrderListsProps {

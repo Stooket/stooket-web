@@ -37,7 +37,7 @@ type Order = {
 }
 
 type CancellationInfo = {
-  by: 'buyer' | 'seller' | 'system'
+  cancelled_by: 'buyer' | 'seller' | 'system'
   reason: string
-  at: Date
+  cancelled_at: Date
 }

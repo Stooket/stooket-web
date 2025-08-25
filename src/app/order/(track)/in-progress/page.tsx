@@ -1,6 +1,5 @@
 import { OrderLists } from '@/components/order/order-lists'
 import { getOrders } from '@/services/order'
-import { getSession } from '@/services/session'
 
 export default async function page() {
   const orders = await getOrders({

@@ -55,7 +55,7 @@ export function PurchasedProduct({ order }: OrderedProductProps) {
     resolver: zodResolver(CancelOrderSchema),
     defaultValues: {
       reason: '',
-      by: 'buyer',
+      cancelled_by: 'buyer',
       id: order.id,
     },
   })
@@ -68,7 +68,7 @@ export function PurchasedProduct({ order }: OrderedProductProps) {
         }
         if (data.success) {
           toast.success(data.success)
-          router.push('/purchases/completed')
+          router.push('/order/completed')
           router.refresh()
         }
       })
@@ -157,14 +157,16 @@ export function PurchasedProduct({ order }: OrderedProductProps) {
               <div>
                 <p className="text-xs md:text-sm">
                   Cancelled by{' '}
-                  {order.cancellation_info.by === 'seller'
+                  {order.cancellation_info.cancelled_by === 'seller'
                     ? 'seller'
-                    : order.cancellation_info.by === 'buyer'
+                    : order.cancellation_info.cancelled_by === 'buyer'
                       ? 'you'
                       : 'system'}
                 </p>
                 <p className="text-xs md:text-sm">
-                  {new Date(order.cancellation_info.at).toLocaleString()}
+                  {new Date(
+                    order.cancellation_info.cancelled_by,
+                  ).toLocaleString()}
                 </p>
               </div>
             </div>

@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation'
 import * as React from 'react'
 import { Metadata } from 'next'
-import { getSession } from '@/services/session'
 import { getProductById } from '@/services/product'
 import NewOrderForm from '@/components/forms/order/new-order-form'
 
@@ -24,7 +23,6 @@ export default async function page({ params }: PageProps) {
   const product: Product = await getProductById(slug).catch(() => {
     return notFound()
   })
-  const session = await getSession()
 
   return <NewOrderForm product={product} />
 }
