@@ -42,12 +42,13 @@ import {
 } from '../ui/form'
 import { useTransition } from 'react'
 import { CancelOrderSchema } from '@/schemas/order.schema'
+import { Badge } from '../ui/badge'
 
 interface OrderedProductProps {
   order: Order
 }
 
-export function PurchasedProduct({ order }: OrderedProductProps) {
+export function OrderedProduct({ order }: OrderedProductProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
@@ -105,7 +106,7 @@ export function PurchasedProduct({ order }: OrderedProductProps) {
           </Link>
         </div>
         <p className="hidden text-sm md:inline-block">
-          Requested on {new Date(order.created_at).toLocaleDateString()}
+          {order.status.toUpperCase().replace('-', ' ')}
         </p>
       </div>
       <Separator />
@@ -127,48 +128,40 @@ export function PurchasedProduct({ order }: OrderedProductProps) {
         </div>
       </Link>
       <Separator />
-      <div className="bg-primary-foreground flex flex-col items-end gap-8 rounded-md p-2">
+      <div className="bg-secondary flex flex-col items-end gap-8 rounded-md p-3">
         <div className="flex w-full justify-between">
           {order.status.match('to-confirm') ? (
             <div className="flex animate-pulse items-center gap-1 duration-1000">
-              <Clock3 size={16} />
               <p className="text-xs md:text-sm">Waiting seller confirmation</p>
             </div>
           ) : order.status.match('in-progress') ? (
-            <div className="flex animate-pulse items-center gap-1 duration-1000">
-              <Clock3 size={16} />
-              <p className="text-xs md:text-sm">In progress</p>
-            </div>
+            <p className="text-xs md:text-sm">In progress</p>
           ) : order.status.match('completed') ? (
-            <div className="flex items-center gap-2">
-              <CheckCheck size={16} />
-              <div>
-                <p className="text-xs md:text-sm">Purchase complete!</p>
-                <p className="text-xs md:text-sm">
-                  {order.completed_at
-                    ? new Date(order.completed_at).toLocaleString()
-                    : ''}
-                </p>
-              </div>
+            <div>
+              <p className="text-xs md:text-sm">Purchase completed</p>
+              <p className="text-xs md:text-sm">
+                at{' '}
+                {order.completed_at &&
+                  new Date(order.completed_at).toLocaleString()}
+              </p>
             </div>
           ) : order.status.match('cancelled') ? (
-            <div className="flex items-center gap-2">
-              <XSquareIcon size={16} />
-              <div>
-                <p className="text-xs md:text-sm">
-                  Cancelled by{' '}
-                  {order.cancellation_info.cancelled_by === 'seller'
-                    ? 'seller'
-                    : order.cancellation_info.cancelled_by === 'buyer'
-                      ? 'you'
-                      : 'system'}
-                </p>
-                <p className="text-xs md:text-sm">
-                  {new Date(
-                    order.cancellation_info.cancelled_by,
+            <div>
+              <p className="text-xs md:text-sm">
+                Cancelled by{' '}
+                {order.cancellation_info.cancelled_by === 'seller'
+                  ? 'seller'
+                  : order.cancellation_info.cancelled_by === 'buyer'
+                    ? 'you'
+                    : 'system'}
+              </p>
+              <p className="text-xs md:text-sm">
+                at{' '}
+                {order.cancellation_info &&
+                  new Date(
+                    order.cancellation_info.cancelled_at,
                   ).toLocaleString()}
-                </p>
-              </div>
+              </p>
             </div>
           ) : null}
           <div className="flex items-baseline justify-end gap-1">

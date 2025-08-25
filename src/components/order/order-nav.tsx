@@ -3,13 +3,14 @@
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Separator } from '../ui/separator'
 
 export default function OrderNav() {
   const pathName = usePathname()
   const tab = pathName.split('/').slice(-1)[0]
 
   return (
-    <div className="flex w-96 grow flex-col gap-2">
+    <div className="flex w-full grow flex-col gap-2">
       <ul className="flex flex-row gap-1">
         <li>
           <Link
@@ -51,6 +52,7 @@ export default function OrderNav() {
           </Link>
         </li>
       </ul>
+      <Separator className="bg-primary w-full" />
     </div>
   )
 }

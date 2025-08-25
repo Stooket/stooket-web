@@ -1,7 +1,6 @@
 'use client'
 
 import MaxWidthWrapper from '@/components/max-width-wrapper'
-import * as React from 'react'
 import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
@@ -9,6 +8,8 @@ import { useSearchParams } from 'next/navigation'
 import { Session } from '@/services/session'
 import { ProfileCard } from './profile-card'
 import { ProfileProductList } from './profile-product-list'
+import { Suspense } from 'react'
+import { LoaderAnimation } from '../loader-animation'
 
 interface ProfileProps {
   session: Session | null
@@ -46,9 +47,9 @@ function Profile({ session, user, products, className }: ProfileProps) {
             </li>
           </ul>
           <Separator className="bg-primary w-full" />
-          <div>
+          <Suspense fallback={<LoaderAnimation />}>
             <ProfileProductList products={products} />
-          </div>
+          </Suspense>
         </div>
       </div>
     </MaxWidthWrapper>

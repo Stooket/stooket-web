@@ -8,8 +8,8 @@ export default async function PurchasesLayout({
 }>) {
   return (
     <MaxWidthWrapper className="mt-24">
-      <h3 className="text-3xl font-medium">My Purchases</h3>
-      <div className="mt-10 flex flex-col">
+      <h3 className="text-3xl font-bold">My Purchases</h3>
+      <div className="my-10 flex flex-col">
         <OrderNav />
         <div>{children}</div>
       </div>

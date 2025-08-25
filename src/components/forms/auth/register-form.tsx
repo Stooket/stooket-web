@@ -22,6 +22,8 @@ import { register } from '@/services/auth'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
+import Link from 'next/link'
+import { Agreement } from '../agreement'
 
 function RegisterForm() {
   const [error, setError] = useState<string | undefined>('')
@@ -144,15 +146,16 @@ function RegisterForm() {
               />
             </div>
             <FormError message={error} />
-            {isPending ? (
-              <Button disabled className="w-full">
-                <Loader2 className="h-4 w-4 animate-spin" />
-              </Button>
-            ) : (
+            <div className="flex flex-col items-center gap-3">
+              <Agreement action="Create Account" />
               <Button disabled={isPending} type="submit" className="w-full">
-                Create Account
+                {isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  'Create Account'
+                )}
               </Button>
-            )}
+            </div>
           </form>
         </Form>
       </CardWrapper>

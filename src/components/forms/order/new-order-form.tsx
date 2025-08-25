@@ -34,6 +34,8 @@ import Link from 'next/link'
 import { FormError } from '../form-error'
 import { createOrder } from '@/services/order'
 import { toast } from 'sonner'
+import { LinkButton } from '@/components/ui/link-button'
+import { Agreement } from '../agreement'
 
 interface NewOrderFormProps {
   product: Product
@@ -44,7 +46,7 @@ function NewOrderForm({ product }: NewOrderFormProps) {
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
   const date = new Date()
-  const dateNow = date.toLocaleDateString('en-US', {
+  const dateNow = date.toLocaleDateString('en-UK', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -81,12 +83,9 @@ function NewOrderForm({ product }: NewOrderFormProps) {
   return (
     <MaxWidthWrapper>
       <div className="mt-16 flex flex-wrap justify-center gap-4 gap-y-8 md:mt-32">
-        <div className="flex w-full flex-col gap-4 md:w-[450px]">
-          <CardWrapper className="hidden md:block md:w-[450px] md:shadow-sm">
+        <div className="flex w-full flex-col gap-4 md:w-[500px]">
+          <CardWrapper className="hidden md:block md:w-full md:shadow-sm">
             <div className="flex items-center gap-4">
-              <Link href={'/product/' + product.id}>
-                <ArrowLeft />
-              </Link>
               <div className="w-20">
                 <AspectRatio ratio={1 / 1}>
                   <Image
@@ -104,7 +103,7 @@ function NewOrderForm({ product }: NewOrderFormProps) {
               </div>
             </div>
           </CardWrapper>
-          <CardWrapper header="Request Purchase" className="md:w-[450px]">
+          <CardWrapper header="Request Order" className="md:w-full">
             <Form {...form}>
               <form
                 className="space-y-6"
@@ -121,7 +120,7 @@ function NewOrderForm({ product }: NewOrderFormProps) {
                           <Input
                             {...field}
                             disabled={isPending}
-                            placeholder="Enter your phone number"
+                            placeholder="e.g. 01123298822"
                           />
                         </FormControl>
                         <FormMessage />
@@ -165,40 +164,38 @@ function NewOrderForm({ product }: NewOrderFormProps) {
                 </div>
                 <FormError message={error} />
                 <div className="fixed inset-x-0 bottom-0 z-20 w-full flex-none lg:static lg:w-auto">
-                  <Card className="p-4 shadow-[0_0_60px_-15px_rgba(0,0,0,0.3)] lg:border-none lg:px-0 lg:shadow-none">
-                    {isPending ? (
-                      <Button disabled className="w-full">
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      </Button>
-                    ) : (
+                  <Card className="gap-4 p-4 shadow-[0_0_60px_-15px_rgba(0,0,0,0.3)] lg:border-none lg:px-0 lg:shadow-none">
+                    <Agreement action="Send Your Order Request" />
+                    <div className="flex flex-col items-center gap-2">
                       <Button
                         disabled={isPending}
                         type="submit"
                         className="w-full"
                       >
-                        Send Your Order Request
+                        {isPending ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          'Send Your Order Request'
+                        )}
                       </Button>
-                    )}
-                    <CardDescription className="text-center lg:text-left">
-                      By tapping on &apos;Submit Your Order&apos;, you accept
-                      the
-                      <span className="text-blue-400">
-                        {' '}
-                        terms & conditions{' '}
-                      </span>
-                      from Stooket
-                    </CardDescription>
+                      <LinkButton
+                        href={`/product/${product.id}`}
+                        variant="link"
+                      >
+                        Cancel order request
+                      </LinkButton>
+                    </div>
                   </Card>
                 </div>
               </form>
             </Form>
           </CardWrapper>
         </div>
-        <Card className="z-10 h-full w-[90%] overflow-hidden md:w-80 md:max-w-96">
-          <CardHeader className="bg-muted/50 flex flex-row items-start">
+        <Card className="z-10 h-full w-[90%] overflow-hidden py-0 md:w-[500px] md:max-w-96">
+          <CardHeader className="bg-secondary flex flex-row items-start py-6">
             <div className="grid gap-0.5">
               <CardTitle className="group flex items-center gap-2 text-lg">
-                Purchase Details
+                Order Details
               </CardTitle>
               <CardDescription>Date: {dateNow}</CardDescription>
             </div>

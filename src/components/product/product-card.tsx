@@ -18,7 +18,7 @@ type ProductCardProps = {
 export function ProductCard(data: ProductCardProps) {
   return (
     <div className="dark:hover:bg-secondary w-auto rounded-md p-2 transition-shadow duration-200 hover:shadow dark:hover:border-solid">
-      {data.isProfile ? (
+      {!data.isProfile ? (
         <div className="w-fit">
           <div className="flex w-fit flex-row items-center gap-1 py-1 md:gap-2 md:py-2">
             <Link href={'/' + data.username} scroll={true}>

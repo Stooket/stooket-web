@@ -30,7 +30,7 @@ export function ProfileProductList({
           key={product.id}
           id={product.id!}
           status={product.status!}
-          isProfile={false}
+          isProfile
           title={product.title!}
           price={product.price}
           avatar={product.user.profile.image || '/profile.jpg'}
