@@ -33,7 +33,7 @@ export function ProfileProductList({
           isProfile={false}
           title={product.title!}
           price={product.price}
-          avatar={product.user.profile.image!}
+          avatar={product.user.profile.image || '/profile.jpg'}
           thumbnailUrl={product.thumbnail!}
           username={product.user.username}
         />

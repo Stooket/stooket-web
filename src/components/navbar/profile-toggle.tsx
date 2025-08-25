@@ -70,7 +70,7 @@ export async function ProfileToggle(props: ProfileToggleProps) {
               <p className="text-sm leading-none">Profile</p>
             </Link>
             <Link
-              href="/purchases"
+              href="/order"
               className="hover:bg-primary-foreground flex cursor-pointer items-center justify-start gap-2 rounded-md p-2"
             >
               <ShoppingBag />

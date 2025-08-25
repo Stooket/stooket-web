@@ -4,8 +4,6 @@ import Link from 'next/link'
 import { CardWrapper } from '../forms/form-card-wrapper'
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
 import { Session } from '@/services/session'
-import { Button, buttonVariants } from '../ui/button'
-import { cn } from '@/lib/utils'
 import { LinkButton } from '../ui/link-button'
 
 interface ProductBuyerActionCardProps {
@@ -24,7 +22,7 @@ export function ProductBuyerActionCard({
           <Link href={'/' + product.user.username} scroll={true}>
             <Avatar className="size-12 rounded-sm">
               <AvatarImage
-                src={product.user.profile?.image!}
+                src={product.user.profile.image || '/profile.jpg'}
                 alt="Profile"
                 className="object-cover"
               />
@@ -44,7 +42,7 @@ export function ProductBuyerActionCard({
         </div>
 
         <LinkButton
-          href={session ? '/purchase/' + product.id : '/login'}
+          href={session ? '/order/' + product.id : '/auth/login'}
           disabled={product.status === 'sold'}
           className="w-full"
         >

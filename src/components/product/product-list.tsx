@@ -20,7 +20,7 @@ export async function ProductList({ limit, page }: ProductListProps) {
           <ProductCard
             key={product.id}
             id={product.id}
-            avatar={product.user.profile.image}
+            avatar={product.user.profile.image || '/profile.jpg'}
             title={product.title}
             price={product.price}
             status={product.status!}

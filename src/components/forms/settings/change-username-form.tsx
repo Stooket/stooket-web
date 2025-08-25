@@ -4,8 +4,6 @@ import * as z from 'zod'
 import { useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-
-import { ProfileSettingsSchema } from '@/schemas'
 import { Input } from '@/components/ui/input'
 import {
   Form,
@@ -18,10 +16,8 @@ import {
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
-import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { changeUsername } from '@/services/setting'
-import { getSession } from '@/services/session'
 import { ChangeUsernameSchema } from '@/schemas/setting.schema'
 import { toast } from 'sonner'
 
@@ -30,19 +26,18 @@ interface AccountSettingsProps {
   className?: string
 }
 
-export default async function ChangeUsernameForm({
+export default function ChangeUsernameForm({
   user,
   className,
 }: AccountSettingsProps) {
   const [error, setError] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
-  const router = useRouter()
-  const session = await getSession()
+  // const router = useRouter()
 
   const form = useForm<z.infer<typeof ChangeUsernameSchema>>({
     resolver: zodResolver(ChangeUsernameSchema),
     defaultValues: {
-      username: user?.username!,
+      username: user.username,
     },
   })
 

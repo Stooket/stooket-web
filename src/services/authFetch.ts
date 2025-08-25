@@ -13,7 +13,7 @@ export const authFunction = async (
     ...options.headers,
     Authorization: `Bearer ${session?.accessToken}`,
   }
-  let response = await fetch(url, options)
+  const response = await fetch(url, options)
 
   if (response.status === 401) {
     if (!session?.refreshToken) throw new Error('Refresh Token not found')

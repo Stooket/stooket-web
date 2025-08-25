@@ -57,7 +57,7 @@ export default async function Navbar({ session }: NavbarProps) {
                 <ProfileToggle
                   email={user.email}
                   name={user.profile.name}
-                  image={user.profile.image}
+                  image={user.profile.image || '/profile.jpg'}
                   username={user.username}
                 />
                 <Link href="/product/sell" className="hidden md:inline">

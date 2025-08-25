@@ -14,10 +14,10 @@ interface ProfileCardProps {
 }
 
 export function ProfileCard({ session, user, className }: ProfileCardProps) {
-  const currentDate = new Date()
-  const userRegisterDate = new Date(user.created_at)
-  const difference_inTime = currentDate.getTime() - userRegisterDate?.getTime()!
-  const difference_inDay = Math.round(difference_inTime / (1000 * 3600 * 24))
+  // const currentDate = new Date()
+  // const userRegisterDate = new Date(user.created_at)
+  // const difference_inTime = currentDate.getTime() - userRegisterDate?.getTime()!
+  // const difference_inDay = Math.round(difference_inTime / (1000 * 3600 * 24))
 
   return (
     <div
@@ -30,7 +30,7 @@ export function ProfileCard({ session, user, className }: ProfileCardProps) {
         <div className="size-28 md:size-40 lg:size-full lg:h-fit">
           <AspectRatio ratio={1 / 1}>
             <Image
-              src={user.profile.image!}
+              src={user.profile.image || '/profile.jpg'}
               alt={user.username!}
               fill
               className="rounded-md object-cover"

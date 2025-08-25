@@ -17,7 +17,7 @@ import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
 import { useRouter } from 'next/navigation'
-import { Loader2, X } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { Textarea } from '@/components/ui/textarea'
 import {
   Select,

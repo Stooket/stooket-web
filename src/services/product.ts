@@ -106,7 +106,7 @@ export async function getProductsByUser(
   return data
 }
 
-export async function getProuctById(id: string) {
+export async function getProductById(id: string) {
   const response = await fetch(`${STOOKET_API}/products/${id}`, {
     method: 'GET',
     headers: {

@@ -3,9 +3,6 @@
 import { Search } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
-import { useCallback, useState } from 'react'
-import { useRouter } from 'next/router'
-import { usePathname, useSearchParams } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 interface SearchBarProps {

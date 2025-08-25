@@ -1,5 +1,4 @@
 import { HomeHeaderAds } from '@/components/ads/home-header-ads'
-import { Footer } from '@/components/footer'
 import { LoaderAnimation } from '@/components/loader-animation'
 import MaxWidthWrapper from '@/components/max-width-wrapper'
 import { CategoryList } from '@/components/product/category-list'

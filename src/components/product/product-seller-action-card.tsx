@@ -31,7 +31,7 @@ export function ProductSellerActionCard({
           <Link href={'/' + product.user.username} scroll={true}>
             <Avatar className="size-12 rounded-sm">
               <AvatarImage
-                src={product.user.profile?.image!}
+                src={product.user.profile.image || '/profile.jpg'}
                 alt="Profile"
                 className="object-cover"
               />
