@@ -21,7 +21,7 @@ export const Agreement = ({
       By &apos;{action}&apos;, you accept the
       <Link href={'/'} className="text-blue-400">
         {' '}
-        Terms & Conditions{' '}
+        Terms of Services{' '}
       </Link>{' '}
       and
       <Link href={'/'} className="text-blue-400">

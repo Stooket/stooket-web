@@ -10,13 +10,12 @@ import {
 } from '@/components/ui/breadcrumb'
 import { getProducts } from '@/services/product'
 
-type Props = {
-  params: { username: string }
+type PageProps = {
   searchParams: { [key: string]: string | string[] | undefined }
 }
 
-export default async function Product({ params, searchParams }: Props) {
-  const products = await getProducts()
+export default async function Product({ searchParams }: PageProps) {
+  const products = await getProducts({})
   const page = searchParams['page'] as string
 
   return (

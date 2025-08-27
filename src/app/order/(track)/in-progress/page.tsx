@@ -5,11 +5,11 @@ import { Suspense } from 'react'
 
 export default async function page() {
   const toConfirmOrders = await getOrders({
-    filterStatus: 'to-confirm',
+    status: 'to-confirm',
   })
 
   const inProgressOrders = await getOrders({
-    filterStatus: 'in-progress',
+    status: 'in-progress',
   })
 
   const orders = [...inProgressOrders, ...toConfirmOrders]

@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 
 export default async function page() {
   const orders = await getOrders({
-    filterStatus: 'cancelled',
+    status: 'cancelled',
   })
 
   return (

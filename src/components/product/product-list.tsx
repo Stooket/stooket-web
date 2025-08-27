@@ -4,18 +4,29 @@ import { ProductCard } from './product-card'
 interface ProductListProps {
   limit?: number
   page?: number
+  instituteId?: number
+  status?: 'listed' | 'unlisted' | 'sold'
+  category?: string
 }
 
-export async function ProductList({ limit, page }: ProductListProps) {
-  const products = await getProducts(limit, page)
-
-  const filteredProducts = products?.filter((product) => {
-    return product.status == 'listed'
+export async function ProductList({
+  limit,
+  page,
+  instituteId,
+  status,
+  category,
+}: ProductListProps) {
+  const products: Product[] = await getProducts({
+    limit,
+    page,
+    status,
+    category,
+    institute: instituteId,
   })
 
   return (
     <div className="mt-4 grid grid-cols-2 gap-1 lg:grid-cols-4">
-      {filteredProducts?.map((product) => {
+      {products.map((product) => {
         return (
           <ProductCard
             key={product.id}

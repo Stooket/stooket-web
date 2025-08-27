@@ -204,7 +204,7 @@ function NewOrderForm({ product }: NewOrderFormProps) {
             <div className="grid gap-3">
               <ul className="grid gap-3">
                 <li className="flex items-center justify-between">
-                  <span className="text-muted-foreground w-[50%]">
+                  <span className="text-muted-foreground w-[80%]">
                     {product.title}
                   </span>
                   <span>RM{product.price?.toFixed(2)}</span>

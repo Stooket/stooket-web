@@ -138,17 +138,19 @@ export async function cancelOrder(values: z.infer<typeof CancelOrderSchema>) {
 export async function getOrders({
   limit,
   page,
-  filterStatus,
+  status,
 }: {
-  limit?: number | null
-  page?: number | null
-  filterStatus?: 'to-confirm' | 'in-progress' | 'completed' | 'cancelled'
+  limit?: number
+  page?: number
+  status?: 'to-confirm' | 'in-progress' | 'completed' | 'cancelled'
 }) {
   const session = await getSession()
   const queryParams = new URLSearchParams()
+
+  //Get all params to append query params in url
   if (limit) queryParams.append('limit', limit.toString())
   if (page) queryParams.append('page', page.toString())
-  if (filterStatus) queryParams.append('status', filterStatus)
+  if (status) queryParams.append('status', status)
 
   const url = new URL(`${STOOKET_API}/orders`)
   url.search = queryParams.toString()
@@ -168,6 +170,7 @@ export async function getOrders({
       status: response.status,
       statusText: response.statusText,
       url: url.toString(),
+      reason: await response.json(),
     })
     return []
   }

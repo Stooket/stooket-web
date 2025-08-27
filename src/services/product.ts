@@ -8,6 +8,7 @@ import * as z from 'zod'
 export async function createProduct(values: z.infer<typeof NewProductSchema>) {
   const validatedFields = NewProductSchema.safeParse(values)
   const session = await getSession()
+  const url = new URL(`${STOOKET_API}/products`)
 
   if (!session?.accessToken) {
     return {
@@ -15,7 +16,7 @@ export async function createProduct(values: z.infer<typeof NewProductSchema>) {
     }
   }
 
-  const response = await fetch(`${STOOKET_API}/products`, {
+  const response = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -33,23 +34,42 @@ export async function createProduct(values: z.infer<typeof NewProductSchema>) {
       id: data.id,
     }
   } else {
+    console.error('Failed to create products:', {
+      status: response.status,
+      statusText: response.statusText,
+      url: url.toString(),
+      reason: await response.json(),
+    })
     return {
       error: data.message || 'Failed to create product',
     }
   }
 }
 
-export async function getProducts(
-  limit?: number,
-  page?: number,
-): Promise<Product[] | null> {
+export async function getProducts({
+  limit,
+  page,
+  status,
+  category,
+  institute,
+}: {
+  limit?: number
+  page?: number
+  status?: 'listed' | 'unlisted' | 'sold'
+  category?: string
+  institute?: number
+}) {
   const queryParams = new URLSearchParams()
+
+  //Get all params to append query params in url
   if (limit) queryParams.append('limit', limit.toString())
   if (page) queryParams.append('page', page.toString())
+  if (status) queryParams.append('status', status)
+  if (category) queryParams.append('category', category)
+  if (institute) queryParams.append('institute', institute.toString())
 
   const url = new URL(`${STOOKET_API}/products`)
   url.search = queryParams.toString()
-
   const response = await fetch(url, {
     method: 'GET',
     headers: {
@@ -64,6 +84,7 @@ export async function getProducts(
       status: response.status,
       statusText: response.statusText,
       url: url.toString(),
+      reason: await response.json(),
     })
     return null
   }
@@ -98,6 +119,7 @@ export async function getProductsByUser(
       status: response.status,
       statusText: response.statusText,
       url: url.toString(),
+      reason: await response.json(),
     })
     return null
   }
@@ -107,7 +129,8 @@ export async function getProductsByUser(
 }
 
 export async function getProductById(id: string) {
-  const response = await fetch(`${STOOKET_API}/products/${id}`, {
+  const url = new URL(`${STOOKET_API}/products/${id}`)
+  const response = await fetch(url, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
@@ -115,6 +138,12 @@ export async function getProductById(id: string) {
   })
 
   if (!response.ok) {
+    console.error('Failed to fetch product:', {
+      status: response.status,
+      statusText: response.statusText,
+      url: url.toString(),
+      reason: await response.json(),
+    })
     return null
   }
 
