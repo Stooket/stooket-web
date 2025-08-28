@@ -1,6 +1,5 @@
 'use client'
 
-import { CheckCheck, Clock3, XSquareIcon } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Separator } from '../ui/separator'
 import Image from 'next/image'
@@ -42,7 +41,6 @@ import {
 } from '../ui/form'
 import { useTransition } from 'react'
 import { CancelOrderSchema } from '@/schemas/order.schema'
-import { Badge } from '../ui/badge'
 
 interface OrderedProductProps {
   order: Order

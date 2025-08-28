@@ -11,6 +11,7 @@ import { getUserById } from '@/services/user'
 import type { Session } from '@/services/session'
 import { Inter } from 'next/font/google'
 import { cn } from '@/lib/utils'
+import { NotificationToggle } from './notification-toggle'
 
 interface NavbarProps {
   session: Session | null
@@ -53,7 +54,7 @@ export default async function Navbar({ session }: NavbarProps) {
             <ThemeToggle />
             {user ? (
               <>
-                {/* <NotificationToggle /> */}
+                <NotificationToggle session={session!} />
                 <ProfileToggle
                   email={user.email}
                   name={user.profile.name}

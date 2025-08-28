@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/form'
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
-import { ArrowLeft, Loader2 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import {
   Card,
   CardContent,
@@ -30,7 +30,6 @@ import MaxWidthWrapper from '@/components/max-width-wrapper'
 import { Textarea } from '@/components/ui/textarea'
 import Image from 'next/image'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
-import Link from 'next/link'
 import { FormError } from '../form-error'
 import { createOrder } from '@/services/order'
 import { toast } from 'sonner'

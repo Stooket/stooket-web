@@ -22,7 +22,6 @@ import { register } from '@/services/auth'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
-import Link from 'next/link'
 import { Agreement } from '../agreement'
 
 function RegisterForm() {

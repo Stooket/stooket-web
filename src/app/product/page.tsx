@@ -1,22 +1,14 @@
 import MaxWidthWrapper from '@/components/max-width-wrapper'
-import { ProductCard } from '@/components/product/product-card'
 import { ProductList } from '@/components/product/product-list'
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { getProducts } from '@/services/product'
 
 type PageProps = {
-  searchParams: { [key: string]: string | string[] | undefined }
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
 
 export default async function Product({ searchParams }: PageProps) {
   const products = await getProducts({})
-  const page = searchParams['page'] as string
+  const page = (await searchParams).page as string
 
   return (
     <MaxWidthWrapper>

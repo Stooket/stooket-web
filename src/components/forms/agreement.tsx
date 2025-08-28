@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils'
-import { AlertTriangleIcon } from 'lucide-react'
 import Link from 'next/link'
 
 interface AgreementProps {
