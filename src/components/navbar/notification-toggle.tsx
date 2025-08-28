@@ -16,6 +16,7 @@ import Link from 'next/link'
 import { io } from 'socket.io-client'
 import { Session } from '@/services/session'
 import { useEffect, useState } from 'react'
+import { STOOKET_NOTIFICATION } from '@/lib/constants'
 
 interface NotificationToggleProps {
   orders?: Order[]
@@ -30,7 +31,9 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
   const [notifications, setNotifications] = useState<StooketNotification[]>([])
 
   useEffect(() => {
-    const url = 'http://localhost:80'
+    const url = STOOKET_NOTIFICATION as string
+    console.log('Connecting to notification server at:', url)
+
     const socket = io(url, {
       auth: {
         Authorization: session?.accessToken,
@@ -40,7 +43,7 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
     socket.on('notification', (notification: NotificationPayload) => {
       setNotifications((prevItems) => [...prevItems, notification])
     })
-  }, [session])
+  }, [])
 
   return (
     <Sheet>

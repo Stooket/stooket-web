@@ -38,7 +38,7 @@ export async function createSession(payload: Session) {
 
 export async function getSession() {
   const cookie = (await cookies()).get('session')?.value
-  if (!cookie) return null
+  if (!cookie) return undefined
 
   try {
     const { payload } = await jwtVerify(cookie, encodedKey, {
