@@ -31,19 +31,24 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
   const [notifications, setNotifications] = useState<StooketNotification[]>([])
 
   useEffect(() => {
-    const url = STOOKET_NOTIFICATION as string
-    console.log('Connecting to notification server at:', url)
+    if (!session?.accessToken) return
 
+    const url = STOOKET_NOTIFICATION
     const socket = io(url, {
       auth: {
-        Authorization: session?.accessToken,
+        Authorization: session.accessToken,
       },
     })
 
     socket.on('notification', (notification: NotificationPayload) => {
       setNotifications((prevItems) => [...prevItems, notification])
     })
-  }, [])
+
+    // Cleanup function to disconnect socket when component unmounts or session changes
+    return () => {
+      socket.disconnect()
+    }
+  }, [session?.accessToken])
 
   return (
     <Sheet>
