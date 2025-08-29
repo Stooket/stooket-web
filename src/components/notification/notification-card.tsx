@@ -6,15 +6,18 @@ import { AspectRatio } from '../ui/aspect-ratio'
 interface NotificationCardProps {
   notification: StooketNotification
   className?: string
+  onClick?: () => void
 }
 
 export function NotificationCard({
   notification,
   className,
+  onClick,
 }: NotificationCardProps) {
   return (
     <Link
       href={`${notification.content?.link}`}
+      onClick={onClick}
       className={cn(
         'bg-card flex w-full items-start justify-between gap-2 rounded-md p-2 hover:border md:gap-3 md:px-2',
         notification.status !== 'read' && 'bg-blue-300/20',
