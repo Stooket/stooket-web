@@ -10,26 +10,24 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 import { Bell, Dot } from 'lucide-react'
-import { AspectRatio } from '../ui/aspect-ratio'
-import Image from 'next/image'
-import Link from 'next/link'
 import { io } from 'socket.io-client'
 import { Session } from '@/services/session'
 import { useEffect, useState } from 'react'
 import { STOOKET_NOTIFICATION } from '@/lib/constants'
-import { cn } from '@/lib/utils'
+import { NotificationCard } from '../notification/notification-card'
 
 interface NotificationToggleProps {
   orders?: Order[]
   session: Session
 }
 
-type NotificationPayload = {
-  id?: string | number
-} & StooketNotification
-
 export function NotificationToggle({ session }: NotificationToggleProps) {
   const [notifications, setNotifications] = useState<StooketNotification[]>([])
+  const statusPriority = {
+    sent: 1,
+    pending: 2,
+    read: 3,
+  }
 
   useEffect(() => {
     if (!session?.accessToken) return
@@ -43,12 +41,12 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
 
     setNotifications([])
 
-    socket.on('notification', (notification: NotificationPayload) => {
+    socket.on('notification', (notification: StooketNotification) => {
       setNotifications((prevItems) => [notification, ...prevItems])
     })
 
     // Handle initial sync of unread notifications (prevents duplicates on server restart)
-    socket.on('notifications_sync', (notifications: NotificationPayload[]) => {
+    socket.on('notifications_sync', (notifications: StooketNotification[]) => {
       setNotifications((prevItems) => {
         const existingIds = new Set(prevItems.map((item) => item.id))
         const newNotifications = notifications.filter(
@@ -78,60 +76,26 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
       </SheetTrigger>
       <SheetContent className="w-full p-3 md:max-w-[520px]">
         <SheetHeader>
-          <SheetTitle>Notifications</SheetTitle>
+          <SheetTitle>Notifications ({notifications.length})</SheetTitle>
         </SheetHeader>
         <section className="flex flex-col gap-1">
-          {notifications.map((notification) => (
-            <div className="flex flex-row" key={notification.id}>
-              <SheetClose asChild>
-                <Link
-                  href={`${notification.content?.link}`}
-                  className={cn(
-                    'hover:bg-accent flex w-full items-start justify-between gap-2 rounded-md px-1 py-4 md:gap-3 md:px-2',
-                    notification.status !== 'read' && 'bg-blue-50',
-                  )}
-                >
-                  <div className="w-12">
-                    <AspectRatio ratio={1 / 1} className="size-full">
-                      <Image
-                        src={
-                          notification.content.image! ||
-                          '/notification-default.png'
-                        }
-                        alt={
-                          notification.content.title! || 'notification_image'
-                        }
-                        fill
-                        className="size-full rounded-md object-cover"
-                      />
-                    </AspectRatio>
-                  </div>
-
-                  <div className="flex flex-1 flex-col gap-2">
-                    <div>
-                      <h4 className="text-sm font-bold">
-                        {notification.content?.title}
-                      </h4>
-                      <p className="text-sm">{notification.content?.message}</p>
-                    </div>
-                    <p className="text-muted-foreground line-clamp-2 text-xs">
-                      {new Date(notification.created_at).toLocaleString(
-                        'en-UK',
-                        {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric',
-                          hour: 'numeric',
-                          minute: '2-digit',
-                          hour12: true,
-                        },
-                      )}
-                    </p>
-                  </div>
-                </Link>
-              </SheetClose>
-            </div>
-          ))}
+          {notifications
+            .sort((a, b) => {
+              if (statusPriority[a.status] < statusPriority[b.status]) {
+                return -1
+              } else if (statusPriority[a.status] > statusPriority[b.status]) {
+                return 1
+              } else {
+                return 0
+              }
+            })
+            .map((notification) => (
+              <div className="flex flex-row" key={notification.id}>
+                <SheetClose asChild>
+                  <NotificationCard notification={notification} />
+                </SheetClose>
+              </div>
+            ))}
         </section>
       </SheetContent>
     </Sheet>
