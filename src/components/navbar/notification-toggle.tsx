@@ -17,6 +17,7 @@ import { io } from 'socket.io-client'
 import { Session } from '@/services/session'
 import { useEffect, useState } from 'react'
 import { STOOKET_NOTIFICATION } from '@/lib/constants'
+import { cn } from '@/lib/utils'
 
 interface NotificationToggleProps {
   orders?: Order[]
@@ -40,9 +41,24 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
       },
     })
 
+    setNotifications([])
+
     socket.on('notification', (notification: NotificationPayload) => {
-      setNotifications((prevItems) => [...prevItems, notification])
+      setNotifications((prevItems) => [notification, ...prevItems])
     })
+
+    // Handle initial sync of unread notifications (prevents duplicates on server restart)
+    socket.on('notifications_sync', (notifications: NotificationPayload[]) => {
+      setNotifications((prevItems) => {
+        const existingIds = new Set(prevItems.map((item) => item.id))
+        const newNotifications = notifications.filter(
+          (notification) => !existingIds.has(notification.id),
+        )
+        return [...newNotifications, ...prevItems]
+      })
+    })
+
+    socket.emit('requestNotifications')
 
     // Cleanup function to disconnect socket when component unmounts or session changes
     return () => {
@@ -64,18 +80,24 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
         <SheetHeader>
           <SheetTitle>Notifications</SheetTitle>
         </SheetHeader>
-        <section>
+        <section className="flex flex-col gap-1">
           {notifications.map((notification) => (
             <div className="flex flex-row" key={notification.id}>
               <SheetClose asChild>
                 <Link
                   href={`${notification.content?.link}`}
-                  className="hover:bg-accent flex w-full items-center justify-between gap-2 rounded-md px-1 py-4 md:gap-3 md:px-2"
+                  className={cn(
+                    'hover:bg-accent flex w-full items-start justify-between gap-2 rounded-md px-1 py-4 md:gap-3 md:px-2',
+                    notification.status !== 'read' && 'bg-blue-50',
+                  )}
                 >
-                  <div className="w-16">
+                  <div className="w-12">
                     <AspectRatio ratio={1 / 1} className="size-full">
                       <Image
-                        src={notification.content.image! || '/profile.jpg'}
+                        src={
+                          notification.content.image! ||
+                          '/notification-default.png'
+                        }
                         alt={
                           notification.content.title! || 'notification_image'
                         }
@@ -84,15 +106,27 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
                       />
                     </AspectRatio>
                   </div>
-                  <div className="flex flex-1 gap-2">
-                    <div className="flex flex-col">
-                      <h4 className="font-bold">
+
+                  <div className="flex flex-1 flex-col gap-2">
+                    <div>
+                      <h4 className="text-sm font-bold">
                         {notification.content?.title}
                       </h4>
-                      <div className="line-clamp-2 text-sm">
-                        {notification.content?.message}
-                      </div>
+                      <p className="text-sm">{notification.content?.message}</p>
                     </div>
+                    <p className="text-muted-foreground line-clamp-2 text-xs">
+                      {new Date(notification.created_at).toLocaleString(
+                        'en-UK',
+                        {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                          hour: 'numeric',
+                          minute: '2-digit',
+                          hour12: true,
+                        },
+                      )}
+                    </p>
                   </div>
                 </Link>
               </SheetClose>

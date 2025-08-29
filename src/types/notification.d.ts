@@ -1,7 +1,8 @@
 type StooketNotification = {
   id: string
-  sender_type: 'user' | 'system'
-  sender: string
+  created_at: Date
+  updated_at: Date
+  status: 'sent' | 'pending' | 'read'
   receiver: string
   context: string
   content: {

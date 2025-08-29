@@ -52,11 +52,48 @@ export async function createOrder(
   }
 }
 
+export async function confirmOrder(productId: string) {
+  const session = await getSession()
+  const currentDate = new Date()
+
+  const url = new URL(`${STOOKET_API}/orders/${productId}/confirm-order`)
+  const response = await fetch(url, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session?.accessToken}`,
+    },
+    body: JSON.stringify({
+      status: 'in-progress',
+      completed_at: currentDate,
+    }),
+  })
+
+  if (response.ok) {
+    return {
+      success: 'Order completed successfully!',
+    }
+  } else {
+    let errorMessage = 'Failed to complete order'
+    try {
+      const data = await response.json()
+      errorMessage = data.message || errorMessage
+    } catch (error) {
+      console.error('Failed to parse error response:', error)
+    }
+
+    return {
+      error: errorMessage,
+    }
+  }
+}
+
 export async function completeOrder(productId: string) {
   const session = await getSession()
   const currentDate = new Date()
 
-  const response = await fetch(`${STOOKET_API}/orders/${productId}`, {
+  const url = new URL(`${STOOKET_API}/orders/${productId}/compelete-order`)
+  const response = await fetch(url, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',
