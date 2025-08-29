@@ -107,7 +107,7 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
           {notifications.filter((i) => {
             return i.status !== 'read'
           }).length > 0 && (
-            <Dot className="absolute -top-2 -right-1 size-10 text-red-600" />
+            <Dot className="absolute -top-2.5 -right-1.5 size-10 text-red-600" />
           )}
         </Button>
       </SheetTrigger>
