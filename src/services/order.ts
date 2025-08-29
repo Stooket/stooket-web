@@ -52,11 +52,11 @@ export async function createOrder(
   }
 }
 
-export async function confirmOrder(productId: string) {
+export async function confirmOrder(orderId: string) {
   const session = await getSession()
   const currentDate = new Date()
 
-  const url = new URL(`${STOOKET_API}/orders/${productId}/confirm-order`)
+  const url = new URL(`${STOOKET_API}/orders/${orderId}/confirm-order`)
   const response = await fetch(url, {
     method: 'PATCH',
     headers: {
@@ -88,11 +88,12 @@ export async function confirmOrder(productId: string) {
   }
 }
 
-export async function completeOrder(productId: string) {
+export async function completeOrder(orderId: string) {
   const session = await getSession()
   const currentDate = new Date()
 
-  const url = new URL(`${STOOKET_API}/orders/${productId}/compelete-order`)
+  const url = new URL(`${STOOKET_API}/orders/${orderId}/complete-order`)
+  console.log(url)
   const response = await fetch(url, {
     method: 'PATCH',
     headers: {
@@ -105,22 +106,22 @@ export async function completeOrder(productId: string) {
     }),
   })
 
-  if (response.ok) {
-    return {
-      success: 'Order completed successfully!',
-    }
-  } else {
+  if (!response.ok) {
     let errorMessage = 'Failed to complete order'
+    console.log(await response.json())
     try {
       const data = await response.json()
       errorMessage = data.message || errorMessage
     } catch (error) {
       console.error('Failed to parse error response:', error)
     }
-
     return {
       error: errorMessage,
     }
+  }
+
+  return {
+    success: 'Order completed successfully!',
   }
 }
 
