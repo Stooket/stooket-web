@@ -27,5 +27,5 @@ export default async function page({ params }: PageProps) {
   const products = await getProductsByUser(user.id)
   const session = await getSession()
 
-  return <Profile session={session} user={user!} products={products!} />
+  return <Profile session={session!} user={user!} products={products!} />
 }

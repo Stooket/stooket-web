@@ -8,7 +8,7 @@ interface ProductListProps {
   instituteId?: number
   status?: 'listed' | 'unlisted' | 'sold'
   category?: string
-  session?: Session
+  session?: Session | null
 }
 
 export async function ProductList({
@@ -26,12 +26,6 @@ export async function ProductList({
     category,
     institute: instituteId,
   })
-
-  if (session) {
-    const filteredProducts = products.filter((i) => {
-      return i.user.id !== session.user.id
-    })
-  }
 
   return (
     <div className="mt-4 grid grid-cols-2 gap-1 lg:grid-cols-4">
