@@ -2,15 +2,16 @@
 
 import { STOOKET_API } from '@/lib/constants'
 import * as z from 'zod'
-import { getSession } from './session'
 import { CancelOrderSchema, CreateOrderSchema } from '@/schemas/order.schema'
+import { auth, unstable_update } from '@/lib/auth'
+import { Session } from 'next-auth'
 
 export async function createOrder(
+  session: Session,
   values: z.infer<typeof CreateOrderSchema>,
   product: Product,
 ) {
   const validatedFields = CreateOrderSchema.safeParse(values)
-  const session = await getSession()
 
   if (!validatedFields.success) {
     return {
@@ -21,8 +22,8 @@ export async function createOrder(
   const response = await fetch(`${STOOKET_API}/orders`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
       Authorization: `Bearer ${session?.accessToken}`,
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       ...validatedFields.data,
@@ -52,16 +53,15 @@ export async function createOrder(
   }
 }
 
-export async function confirmOrder(orderId: string) {
-  const session = await getSession()
+export async function confirmOrder(session: Session, orderId: string) {
   const currentDate = new Date()
 
   const url = new URL(`${STOOKET_API}/orders/${orderId}/confirm-order`)
   const response = await fetch(url, {
     method: 'PATCH',
     headers: {
-      'Content-Type': 'application/json',
       Authorization: `Bearer ${session?.accessToken}`,
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       status: 'in-progress',
@@ -88,17 +88,16 @@ export async function confirmOrder(orderId: string) {
   }
 }
 
-export async function completeOrder(orderId: string) {
-  const session = await getSession()
+export async function completeOrder(session: Session, orderId: string) {
   const currentDate = new Date()
 
   const url = new URL(`${STOOKET_API}/orders/${orderId}/complete-order`)
-  console.log(url)
+
   const response = await fetch(url, {
     method: 'PATCH',
     headers: {
-      'Content-Type': 'application/json',
       Authorization: `Bearer ${session?.accessToken}`,
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       status: 'completed',
@@ -108,7 +107,6 @@ export async function completeOrder(orderId: string) {
 
   if (!response.ok) {
     let errorMessage = 'Failed to complete order'
-    console.log(await response.json())
     try {
       const data = await response.json()
       errorMessage = data.message || errorMessage
@@ -125,9 +123,11 @@ export async function completeOrder(orderId: string) {
   }
 }
 
-export async function cancelOrder(values: z.infer<typeof CancelOrderSchema>) {
+export async function cancelOrder(
+  session: Session,
+  values: z.infer<typeof CancelOrderSchema>,
+) {
   const validatedFields = CancelOrderSchema.safeParse(values)
-  const session = await getSession()
   const currentDate = new Date()
 
   if (!validatedFields.success) {
@@ -141,8 +141,8 @@ export async function cancelOrder(values: z.infer<typeof CancelOrderSchema>) {
     {
       method: 'PATCH',
       headers: {
-        'Content-Type': 'application/json',
         Authorization: `Bearer ${session?.accessToken}`,
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         status: 'cancelled',
@@ -173,46 +173,30 @@ export async function cancelOrder(values: z.infer<typeof CancelOrderSchema>) {
   }
 }
 
-export async function getOrders({
-  limit,
-  page,
-  status,
-}: {
-  limit?: number
-  page?: number
-  status?: 'to-confirm' | 'in-progress' | 'completed' | 'cancelled'
-}) {
-  const session = await getSession()
+export async function getOrders(
+  session: Session,
+  params: {
+    limit?: number
+    page?: number
+    status?: 'to-confirm' | 'in-progress' | 'completed' | 'cancelled'
+  },
+) {
   const queryParams = new URLSearchParams()
-
-  //Get all params to append query params in url
-  if (limit) queryParams.append('limit', limit.toString())
-  if (page) queryParams.append('page', page.toString())
-  if (status) queryParams.append('status', status)
+  if (params?.limit) queryParams.append('limit', params.limit.toString())
+  if (params?.page) queryParams.append('page', params.page.toString())
+  if (params?.status) queryParams.append('status', params.status)
 
   const url = new URL(`${STOOKET_API}/orders`)
   url.search = queryParams.toString()
 
-  const response = await fetch(url, {
+  let response = await fetch(url, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${session?.accessToken}`,
-    },
-    cache: 'no-store',
-    next: { revalidate: 0 },
+    headers: { Authorization: `Bearer ${session?.accessToken}` },
   })
 
   if (!response.ok) {
-    console.error('Failed to fetch orders:', {
-      status: response.status,
-      statusText: response.statusText,
-      url: url.toString(),
-      reason: await response.json(),
-    })
-    return []
+    throw new Error(`Failed to fetch orders: ${response.statusText}`)
   }
 
-  const data = await response.json()
-  return data
+  return response.json()
 }

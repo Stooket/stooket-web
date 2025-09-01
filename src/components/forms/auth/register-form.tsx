@@ -19,6 +19,7 @@ import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
 import { register } from '@/services/auth'
+import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
@@ -40,22 +41,40 @@ function RegisterForm() {
   })
 
   const onSubmit = (values: z.infer<typeof RegisterSchema>) => {
-    startTransition(() => {
-      register(values)
-        .then((data) => {
-          if (data.error) {
-            setError(data.error as string)
-          }
-          if (data.success) {
-            setError('')
-            form.reset()
-            toast.success(data.success)
+    startTransition(async () => {
+      try {
+        const data = await register(values)
+
+        if (data.error) {
+          setError(data.error as string)
+        }
+
+        if (data.success) {
+          setError('')
+          form.reset()
+          toast.success(data.success)
+
+          // Automatically sign in after successful registration
+          const signInResult = await signIn('credentials', {
+            email: values.email,
+            password: values.password,
+            redirect: false,
+          })
+
+          if (signInResult?.error) {
+            // If auto-login fails, redirect to login page
             setTimeout(() => {
               router.push('/auth/login')
             }, 1000)
+          } else {
+            // If auto-login succeeds, redirect to home
+            router.push('/')
+            router.refresh()
           }
-        })
-        .catch(() => setError('Something went wrong'))
+        }
+      } catch (error) {
+        setError('Something went wrong')
+      }
     })
   }
 

@@ -11,17 +11,21 @@ import {
 } from '@/components/ui/sheet'
 import { Bell, Dot } from 'lucide-react'
 import { io, type Socket } from 'socket.io-client'
-import { Session } from '@/services/session'
+import { useSession } from 'next-auth/react'
 import { useEffect, useRef, useState } from 'react'
 import { STOOKET_NOTIFICATION } from '@/lib/constants'
 import { NotificationCard } from '../notification/notification-card'
+import { Session } from 'next-auth'
 
 interface NotificationToggleProps {
   orders?: Order[]
-  session: Session
+  session: Session | null
 }
 
-export function NotificationToggle({ session }: NotificationToggleProps) {
+export function NotificationToggle({
+  orders,
+  session,
+}: NotificationToggleProps) {
   const [notifications, setNotifications] = useState<StooketNotification[]>([])
   const socketRef = useRef<Socket | null>(null)
   const statusPriority = {

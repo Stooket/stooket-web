@@ -1,6 +1,6 @@
 'use client'
 
-import { deleteSession } from '@/services/session'
+import { signOut } from 'next-auth/react'
 import { LogOut } from 'lucide-react'
 
 export function Logout() {
@@ -8,7 +8,7 @@ export function Logout() {
     <div
       className="hover:bg-primary-foreground flex cursor-pointer items-center justify-start gap-2 rounded-md p-2"
       onClick={() => {
-        deleteSession()
+        signOut({ callbackUrl: '/' })
       }}
     >
       <LogOut />

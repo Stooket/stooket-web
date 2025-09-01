@@ -18,7 +18,7 @@ import {
 import { CardWrapper } from '@/components/forms/form-card-wrapper'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/forms/form-error'
-import { login } from '@/services/auth'
+import { signIn } from 'next-auth/react'
 import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { toast } from 'sonner'
@@ -37,22 +37,26 @@ function LoginForm() {
   })
 
   const onSubmit = (values: z.infer<typeof LoginSchema>) => {
-    startTransition(() => {
-      login(values)
-        .then((data) => {
-          if (data?.error) {
-            setError(data.error as string)
-          }
-
-          if (data?.success) {
-            setError('')
-            form.reset()
-            toast.success(data.success)
-            router.push('/')
-            router.refresh()
-          }
+    startTransition(async () => {
+      try {
+        const result = await signIn('credentials', {
+          email: values.email,
+          password: values.password,
+          redirect: false,
         })
-        .catch(() => setError('Something went wrong'))
+
+        if (result?.error) {
+          setError('Invalid credentials')
+        } else {
+          setError('')
+          form.reset()
+          toast.success('Login successful!')
+          router.push('/')
+          router.refresh()
+        }
+      } catch (error) {
+        setError('Something went wrong')
+      }
     })
   }
 

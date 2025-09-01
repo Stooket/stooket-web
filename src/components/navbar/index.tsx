@@ -8,10 +8,10 @@ import { PopoverClose } from '@radix-ui/react-popover'
 import { ProfileToggle } from './profile-toggle'
 import { ThemeToggle } from './theme-toggle'
 import { getUserById } from '@/services/user'
-import type { Session } from '@/services/session'
 import { Inter } from 'next/font/google'
 import { cn } from '@/lib/utils'
 import { NotificationToggle } from './notification-toggle'
+import { Session } from 'next-auth'
 
 interface NavbarProps {
   session: Session | null
@@ -54,7 +54,7 @@ export default async function Navbar({ session }: NavbarProps) {
             <ThemeToggle />
             {user ? (
               <>
-                <NotificationToggle session={session!} />
+                <NotificationToggle session={session} />
                 <ProfileToggle
                   email={user.email}
                   name={user.profile.name}

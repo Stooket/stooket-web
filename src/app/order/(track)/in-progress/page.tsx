@@ -1,14 +1,20 @@
 import { LoaderAnimation } from '@/components/loader-animation'
 import { OrderList } from '@/components/order/order-list'
+import { auth, getSession } from '@/lib/auth'
 import { getOrders } from '@/services/order'
+import { Session } from 'next-auth'
+import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
 export default async function page() {
-  const toConfirmOrders = await getOrders({
+  const session: Session | null = await getSession()
+  if (!session) return notFound()
+
+  const toConfirmOrders = await getOrders(session, {
     status: 'to-confirm',
   })
 
-  const inProgressOrders = await getOrders({
+  const inProgressOrders = await getOrders(session, {
     status: 'in-progress',
   })
 

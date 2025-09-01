@@ -22,7 +22,7 @@ interface ProfileToggleProps {
   image: string
 }
 
-export async function ProfileToggle(props: ProfileToggleProps) {
+export function ProfileToggle(props: ProfileToggleProps) {
   return (
     <Popover>
       <PopoverTrigger>

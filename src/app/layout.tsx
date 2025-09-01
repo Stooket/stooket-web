@@ -9,9 +9,12 @@ import {
   CheckCircle2,
   InfoIcon,
 } from 'lucide-react'
-import { getSession } from '@/services/session'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Footer } from '@/components/footer'
+import { SessionProvider } from '@/components/providers/session-provider'
+import { getSession } from '@/lib/auth'
+import { Session } from 'next-auth'
+import React from 'react'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -42,8 +45,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const session = await getSession()
-
+  const session: Session | null = await getSession()
   return (
     <html lang="en" suppressHydrationWarning>
       <body
