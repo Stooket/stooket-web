@@ -6,10 +6,12 @@ import { Suspense } from 'react'
 export default async function page() {
   const toConfirmOrders = await getOrders({
     status: 'to-confirm',
+    limit: 5,
   })
 
   const inProgressOrders = await getOrders({
     status: 'in-progress',
+    limit: 5,
   })
 
   const orders = [...inProgressOrders, ...toConfirmOrders]

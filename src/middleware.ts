@@ -1,29 +1,22 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { refreshToken } from './services/auth'
+import { getSession } from './services/session'
 
 export async function middleware(request: NextRequest) {
-  const accessToken = request.cookies.get('accessToken')?.value
-  const refreshTokenCookie = request.cookies.get('refreshToken')?.value
+  const session = await getSession()
+  const privateRoutes =
+    request.nextUrl.pathname.startsWith('/order') ||
+    request.nextUrl.pathname.startsWith('/settings')
 
-  // If there's no access token but there is a refresh token, try to refresh
-  if (!accessToken && refreshTokenCookie) {
-    const newAccessToken = await refreshToken(refreshTokenCookie)
-
-    if (newAccessToken) {
-      const response = NextResponse.next()
-
-      // Set the new access token in the response
-      response.cookies.set('accessToken', newAccessToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        path: '/',
-      })
-
-      return response
-    }
+  if (!session && privateRoutes) {
+    return NextResponse.redirect(new URL('/auth/login', request.url))
   }
+  // If there's no access token but there is a refresh token, try to refresh
+  // if (session && session?.expiresAt > currentDate.getTime()) {
+  //   await refreshToken(session.refreshToken)
+  //   const response = NextResponse.next()
+  //   return response
+  // }
 
   return NextResponse.next()
 }
@@ -32,8 +25,9 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Add your protected routes here
-    '/dashboard/:path*',
-    '/profile/:path*',
+    '/auth/:path*',
+    '/order/:path*',
+    '/settings/:path*',
     // Add more protected routes as needed
   ],
 }

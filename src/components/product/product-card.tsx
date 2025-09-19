@@ -81,7 +81,7 @@ export function ProductCard(data: ProductCardProps) {
               data.status === 'sold' ? 'opacity-20' : '',
             )}
           >
-            {data.price > 0 ? `RM${data.price}` : 'FREE'}
+            {data.price > 0 ? `RM${data.price?.toFixed(2)}` : 'FREE'}
           </div>
         </div>
       </Link>

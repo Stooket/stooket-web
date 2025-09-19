@@ -13,6 +13,7 @@ export type Session = {
   }
   accessToken: string
   refreshToken: string
+  expiresAt: number
 }
 
 const secretKey = JWT_SECRET
@@ -40,28 +41,30 @@ export async function getSession() {
   const cookie = (await cookies()).get('session')?.value
   if (!cookie) return null
 
-  try {
-    const { payload } = await jwtVerify(cookie, encodedKey, {
-      algorithms: ['HS256'],
-    })
+  const { payload } = await jwtVerify(cookie, encodedKey, {
+    algorithms: ['HS256'],
+  })
 
-    return payload as Session
-  } catch (err) {
-    console.error('Failed to verify the session', err)
-    redirect('/auth/register')
+  if (!payload) {
+    redirect('/auth/login')
   }
+
+  return payload as Session
 }
 
 export async function deleteSession() {
   await (await cookies()).delete('session')
+  return null
 }
 
 export async function updateTokens({
   accessToken,
   refreshToken,
+  expiresAt,
 }: {
   accessToken: string
   refreshToken: string
+  expiresAt: number
 }) {
   const cookie = (await cookies()).get('session')?.value
   if (!cookie) return null
@@ -76,6 +79,7 @@ export async function updateTokens({
     },
     accessToken,
     refreshToken,
+    expiresAt,
   }
 
   await createSession(newPayload)

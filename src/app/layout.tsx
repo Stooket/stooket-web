@@ -62,7 +62,7 @@ export default async function RootLayout({
           </main>
           <Toaster
             richColors
-            position="bottom-right"
+            position="top-right"
             closeButton={true}
             icons={{
               success: <CheckCircle2 />,

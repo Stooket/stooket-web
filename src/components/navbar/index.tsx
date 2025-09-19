@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import MaxWidthWrapper from '../max-width-wrapper'
-import { Search, X } from 'lucide-react'
+import { MessageSquare, Search, X } from 'lucide-react'
 import { Button } from '../ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import SearchBar from './search-bar'
@@ -20,14 +20,15 @@ const inter = Inter({ subsets: ['latin'] })
 export default async function Navbar({ session }: NavbarProps) {
   const user = session?.user?.id ? await getUserById(session.user.id) : null
   return (
-    <nav className="bg-card fixed top-0 z-50 w-full border border-b">
+    <nav className="bg-card fixed top-0 z-50 w-full border-b">
       <MaxWidthWrapper>
         <div className="flex items-center justify-between py-3">
-          <div>
+          <Link href="/" className="relative">
+            <p className="absolute -top-2 right-0 font-mono text-xs">BETA</p>
             <h1 className={cn(inter.className, 'text-2xl font-extrabold')}>
-              <Link href="/">Stooket</Link>
+              Stooket
             </h1>
-          </div>
+          </Link>
           <SearchBar className="hidden lg:inline-flex" />
           <div className="flex items-center gap-2">
             <Popover>
@@ -54,6 +55,9 @@ export default async function Navbar({ session }: NavbarProps) {
             <ThemeToggle />
             {user ? (
               <>
+                <Button variant="ghost" size="icon">
+                  <MessageSquare className="size-5" />
+                </Button>
                 <NotificationToggle session={session!} />
                 <ProfileToggle
                   email={user.email}

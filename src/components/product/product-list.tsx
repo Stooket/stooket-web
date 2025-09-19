@@ -19,13 +19,21 @@ export async function ProductList({
   category,
   session,
 }: ProductListProps) {
-  const products: Product[] = await getProducts({
+  const products: Product[] & { error: string } = await getProducts({
     limit,
     page,
     status,
     category,
     institute: instituteId,
   })
+
+  if (products.error || products.length <= 0) {
+    return (
+      <div className="text-muted-foreground mt-4 text-center">
+        {products.error ?? 'No products found.'}
+      </div>
+    )
+  }
 
   return (
     <div className="mt-4 grid grid-cols-2 gap-1 lg:grid-cols-4">

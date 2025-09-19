@@ -2,6 +2,9 @@ import type { NextConfig } from 'next'
 import 'dotenv/config'
 
 const nextConfig: NextConfig = {
+  experimental: {
+    authInterrupts: true,
+  },
   env: {
     STOOKET_API: process.env.STOOKET_API,
     STOOKET_NOTIFICATION: process.env.STOOKET_NOTIFICATION,

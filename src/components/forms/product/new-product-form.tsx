@@ -59,22 +59,17 @@ export default function NewProductForm() {
     setError('')
 
     startTransition(async () => {
-      try {
-        const data = await createProduct(values)
+      const data = await createProduct(values)
 
-        if (data?.error) {
-          setError(data.error)
-          return
-        }
+      if (data?.error) {
+        setError(data.error)
+        return
+      }
 
-        if (data?.success) {
-          toast.success(data.success)
-          form.reset()
-          router.push(`/product/${data.id}`)
-        }
-      } catch (error) {
-        console.error('Error creating product:', error)
-        setError('Something went wrong')
+      if (data?.success) {
+        toast.success(data.success)
+        form.reset()
+        router.push(`/product/${data.id}`)
       }
     })
   }

@@ -38,13 +38,9 @@ export async function createOrder(
   } else {
     // Try to parse error response, but handle empty responses
     let errorMessage = 'Failed to create order'
-    try {
-      const data = await response.json()
-      errorMessage = data.message || errorMessage
-    } catch (error) {
-      // If response is empty or not JSON, use default error message
-      console.error('Failed to parse error response:', error)
-    }
+
+    const data = await response.json()
+    errorMessage = data.message ?? errorMessage
 
     return {
       error: errorMessage,
@@ -73,18 +69,14 @@ export async function confirmOrder(orderId: string) {
     return {
       success: 'Order completed successfully!',
     }
-  } else {
-    let errorMessage = 'Failed to complete order'
-    try {
-      const data = await response.json()
-      errorMessage = data.message || errorMessage
-    } catch (error) {
-      console.error('Failed to parse error response:', error)
-    }
+  }
+  let errorMessage = 'Failed to complete order'
 
-    return {
-      error: errorMessage,
-    }
+  const data = await response.json()
+  errorMessage = data.message ?? errorMessage
+
+  return {
+    error: errorMessage,
   }
 }
 
@@ -93,7 +85,7 @@ export async function completeOrder(orderId: string) {
   const currentDate = new Date()
 
   const url = new URL(`${STOOKET_API}/orders/${orderId}/complete-order`)
-  console.log(url)
+
   const response = await fetch(url, {
     method: 'PATCH',
     headers: {
@@ -108,13 +100,10 @@ export async function completeOrder(orderId: string) {
 
   if (!response.ok) {
     let errorMessage = 'Failed to complete order'
-    console.log(await response.json())
-    try {
-      const data = await response.json()
-      errorMessage = data.message || errorMessage
-    } catch (error) {
-      console.error('Failed to parse error response:', error)
-    }
+
+    const data = await response.json()
+    errorMessage = data.message ?? errorMessage
+
     return {
       error: errorMessage,
     }
@@ -158,19 +147,39 @@ export async function cancelOrder(values: z.infer<typeof CancelOrderSchema>) {
     return {
       success: 'Order has been cancelled!',
     }
-  } else {
-    let errorMessage = 'Failed to cancel order'
-    try {
-      const data = await response.json()
-      errorMessage = data.message || errorMessage
-    } catch (error) {
-      console.error('Failed to parse error response:', error)
-    }
+  }
+  let errorMessage = 'Failed to cancel order'
 
+  const data = await response.json()
+  errorMessage = data.message ?? errorMessage
+
+  return {
+    error: errorMessage,
+  }
+}
+
+export async function getOrderById(orderId: string) {
+  const session = await getSession()
+  const url = new URL(`${STOOKET_API}/orders/${orderId}`)
+
+  const response = await fetch(url, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${session?.accessToken}`,
+    },
+    cache: 'no-store',
+    next: { revalidate: 0 },
+  })
+
+  if (!response.ok) {
     return {
-      error: errorMessage,
+      error: 'Failed to fetch order ID: ' + orderId,
     }
   }
+
+  const data = await response.json()
+  return data
 }
 
 export async function getOrders({
@@ -204,13 +213,9 @@ export async function getOrders({
   })
 
   if (!response.ok) {
-    console.error('Failed to fetch orders:', {
-      status: response.status,
-      statusText: response.statusText,
-      url: url.toString(),
-      reason: await response.json(),
-    })
-    return []
+    return {
+      error: 'Failed to fetch orders',
+    }
   }
 
   const data = await response.json()

@@ -33,16 +33,9 @@ export async function createProduct(values: z.infer<typeof NewProductSchema>) {
       success: 'Product created successfully!',
       id: data.id,
     }
-  } else {
-    console.error('Failed to create products:', {
-      status: response.status,
-      statusText: response.statusText,
-      url: url.toString(),
-      reason: await response.json(),
-    })
-    return {
-      error: data.message || 'Failed to create product',
-    }
+  }
+  return {
+    error: data.message || 'Failed to create product',
   }
 }
 
@@ -80,13 +73,9 @@ export async function getProducts({
   })
 
   if (!response.ok) {
-    console.error('Failed to fetch products:', {
-      status: response.status,
-      statusText: response.statusText,
-      url: url.toString(),
-      reason: await response.json(),
-    })
-    return null
+    return {
+      error: 'Failed to fetch products',
+    }
   }
 
   const data = await response.json()
@@ -97,7 +86,7 @@ export async function getProductsByUser(
   userId: string,
   limit?: number,
   page?: number,
-): Promise<Product[] | null> {
+) {
   const queryParams = new URLSearchParams()
   if (limit) queryParams.append('limit', limit.toString())
   if (page) queryParams.append('page', page.toString())
@@ -115,13 +104,9 @@ export async function getProductsByUser(
   })
 
   if (!response.ok) {
-    console.error('Failed to fetch products:', {
-      status: response.status,
-      statusText: response.statusText,
-      url: url.toString(),
-      reason: await response.json(),
-    })
-    return null
+    return {
+      error: 'Failed to fetch products of User ID: ' + userId,
+    }
   }
 
   const data = await response.json()
@@ -138,13 +123,9 @@ export async function getProductById(id: string) {
   })
 
   if (!response.ok) {
-    console.error('Failed to fetch product:', {
-      status: response.status,
-      statusText: response.statusText,
-      url: url.toString(),
-      reason: await response.json(),
-    })
-    return null
+    return {
+      error: 'Failed to fetch product ID: ' + id,
+    }
   }
 
   return response.json()

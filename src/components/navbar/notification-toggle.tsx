@@ -129,7 +129,7 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
             )}
           </div>
         </SheetHeader>
-        <section className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 overflow-y-auto">
           {notifications
             .sort((a, b) => {
               if (statusPriority[a.status] < statusPriority[b.status]) {
@@ -150,7 +150,7 @@ export function NotificationToggle({ session }: NotificationToggleProps) {
                 </SheetClose>
               </div>
             ))}
-        </section>
+        </div>
       </SheetContent>
     </Sheet>
   )
